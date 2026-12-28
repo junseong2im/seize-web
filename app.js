@@ -740,44 +740,13 @@
     }
     const osGroup = targetKey && targetKey.startsWith("mac") ? "mac" : "win";
     openDownloadModal("desktop", osGroup);
-    if (item) {
-      showToast(`${item.label} 설치 파일 연결 대기 중입니다.`);
-    }
-  };
-
-  const DOWNLOAD_TABS = {
-    cli: {
-      lead: "Python 3.11+ 환경에서 25.26초 만에 설치되며 PyTorch 없이 모든 핵심·기업 보안 모듈이 활성화됩니다.",
-      cmd: "# 1) 핵심 게이트웨이 + 데스크톱 GUI 설치\npip install -e \".[gui]\"\n\n# 2) 자가 진단 및 로컬 Studio 기동\nseize doctor\nseize up --no-license --open\n\n# 3) Claude Code 훅 + 네이티브 OS 샌드박스 활성화\naegis plugin install claude --sandbox",
-      note: "격리 명령 실행: aegis sandbox -- python app.py",
-      copyVal: "pip install -e \".[gui]\" && seize up --no-license --open",
-    },
-    enterprise: {
-      lead: "전사 SOC 환경에서 HTTP/HTTPS Forward 프록시, 로컬 ECDSA Root CA, Ed25519 Fleet 정책 번들 및 컴플라이언스 리포트를 기동합니다.",
-      cmd: "# Enterprise SOC + Forward 프록시 동시 기동\naegis up --edition enterprise --forward-proxy --forward-proxy-port 8788\n\n# 5대 컴플라이언스 증적 출력 및 감사 체인 검증\naegis compliance report --framework all --format html --out compliance_report.html\naegis audit verify",
-      note: "OIDC/JWKS RBAC(5역할·18권한) + 4-Eyes 승인 + SQLite WAL SIEM 내장",
-      copyVal: "aegis up --edition enterprise --forward-proxy --forward-proxy-port 8788",
-    },
-    saas: {
-      lead: "현재 유료 결제는 비활성화(Fail-Closed) 상태이며 Starter 무료 체험 플랜만 개방되어 있습니다. 셀프호스팅 멀티테넌트 포털로 즉시 체험할 수 있습니다.",
-      cmd: "# 1) 무료 체험 모드 Cloud SaaS 컨트롤 플레인 기동 (유료 결제 기본 잠금)\naegis up --edition saas --host 0.0.0.0 --port 8787\n\n# 2) 조직 등록 토큰으로 단말 합류\naegis join --token ag_enr_... --cloud-url https://your-seize-cloud.example",
-      note: "기본값 allow_sandbox_billing=False (결제 미연동 시 HTTP 503 차단) · 무료 체험 전용",
-      copyVal: "aegis up --edition saas --host 0.0.0.0 --port 8787",
-    },
   };
 
   function renderDesktopDownloadPanel() {
     const macHi = highlightedOs === "mac" ? "is-highlighted" : "";
     const winHi = highlightedOs === "win" ? "is-highlighted" : "";
-    const badgeFor = (key, primaryLabel) =>
-      DESKTOP_DOWNLOADS[key].url
-        ? `<span class="tag-pill tag-pill--ok">${escHtml(primaryLabel || "다운로드 ↓")}</span>`
-        : `<span class="tag-pill tag-pill--muted">준비중 ↓</span>`;
 
     return `
-      <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-soft);line-height:1.58">
-        사용 중인 운영체제와 아키텍처에 맞는 Seize 데스크탑 앱을 선택하세요. 설치 후 트레이에서 상주하며 원할 때 100% 깔끔하게 원복할 수 있습니다.
-      </p>
       <div class="dl-os-grid">
         <div class="dl-os-card ${macHi}">
           <div class="dl-os-head">
@@ -793,14 +762,14 @@
                 <span class="dl-arch-name">Apple Silicon (M1~M4)</span>
                 <span class="dl-arch-sub mono">arm64 · .dmg</span>
               </span>
-              ${badgeFor("mac_arm64", "다운로드 ↓")}
+              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
             </button>
             <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('mac_x64')">
               <span class="dl-arch-meta">
                 <span class="dl-arch-name">Intel Mac</span>
                 <span class="dl-arch-sub mono">x64 · .dmg</span>
               </span>
-              ${badgeFor("mac_x64", "다운로드 ↓")}
+              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
             </button>
           </div>
         </div>
@@ -819,50 +788,25 @@
                 <span class="dl-arch-name">Windows 64-bit (권장)</span>
                 <span class="dl-arch-sub mono">x64 · .exe</span>
               </span>
-              <span class="tag-pill" style="background:rgba(255,255,255,0.16);color:#ffffff">${DESKTOP_DOWNLOADS.win_x64.url ? "다운로드 ↓" : "연결 대기 ↓"}</span>
+              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
             </button>
             <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('win_x86')">
               <span class="dl-arch-meta">
                 <span class="dl-arch-name">Windows 32-bit</span>
                 <span class="dl-arch-sub mono">x86 · .exe</span>
               </span>
-              ${badgeFor("win_x86", "다운로드 ↓")}
+              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
             </button>
           </div>
         </div>
       </div>
-      <div class="dl-wait-strip">
-        <span>현재 macOS · Windows 64-bit / 32-bit 설치 패키지 배포 파일 연결 대기 중입니다.</span>
-        <span class="mono" style="color:var(--ink);font-weight:600">Seize v0.1.0 · 무료 체험</span>
-      </div>
     `;
   }
 
-  window.setDownloadTab = function (key) {
-    const resolvedKey = key === "windows" ? "desktop" : key || "desktop";
-    document.querySelectorAll("#downloadModal [data-dl]").forEach((b) => {
-      b.classList.toggle("is-active", b.getAttribute("data-dl") === resolvedKey);
-    });
-    const body = document.getElementById("downloadModalBody");
-    if (!body) return;
-    if (resolvedKey === "desktop") {
-      body.innerHTML = renderDesktopDownloadPanel();
-      return;
-    }
-    const info = DOWNLOAD_TABS[resolvedKey] || DOWNLOAD_TABS.cli;
-    body.innerHTML = `
-      <p style="margin:0 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.58">${escHtml(info.lead)}</p>
-      <pre class="code-block"><code>${escHtml(info.cmd)}</code></pre>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px">
-        <span class="mono" style="font-size:11.5px;color:var(--muted)">${escHtml(info.note)}</span>
-        <button class="pill pill--solid pill--sm" type="button" onclick="copyQuickCmd(${JSON.stringify(info.copyVal)})">핵심 명령 복사</button>
-      </div>
-    `;
-  };
-
-  window.openDownloadModal = function (tab, focusOs) {
+  window.openDownloadModal = function (_tab, focusOs) {
     highlightedOs = focusOs || "";
-    setDownloadTab(tab || "desktop");
+    const body = document.getElementById("downloadModalBody");
+    if (body) body.innerHTML = renderDesktopDownloadPanel();
     document.getElementById("downloadModal")?.classList.add("open");
   };
 

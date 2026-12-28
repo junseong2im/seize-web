@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261229-4" />
+  <link rel="stylesheet" href="styles.css?v=20261229-5" />
 </head>
 <body>
   <!-- Continuous Antigravity Diagonal Ice-Sky Wash + Halftone Dot Waves -->
@@ -233,8 +233,8 @@
 
       <div class="partner-wall" id="partnerWall"></div>
 
-      <button class="pill pill--inline-link" type="button" onclick="openDownloadModal('cli')" style="font-size:13.5px">
-        <span>원커맨드 자동 배선 (<span class="mono">seize connect all</span>) 보기</span>
+      <button class="pill pill--inline-link" type="button" onclick="openDownloadModal()" style="font-size:13.5px">
+        <span>데스크탑 앱 설치 후 원클릭 자동 연결</span>
         <span aria-hidden="true">→</span>
       </button>
     </div>
@@ -710,7 +710,7 @@
         <div class="footer-col">
           <h5>리소스</h5>
           <ul>
-            <li><button type="button" onclick="openDownloadModal('cli')">CLI 빠른 시작</button></li>
+            <li><button type="button" onclick="openDownloadModal()">데스크탑 앱 다운로드</button></li>
             <li><button type="button" onclick="openAuditModal()">Rev 3 성숙도 보고서</button></li>
             <li><a href="#pricing">무료 체험 · 플랜 안내</a></li>
             <li><a href="https://github.com/junseong2im/seize-web" target="_blank" rel="noopener noreferrer">GitHub (Website)</a></li>
@@ -735,19 +735,9 @@
        ====================================================================== -->
   <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
     <div class="modal-sheet">
-      <div class="modal-head">
-        <div>
-          <h3 id="dlModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-0.025em;color:var(--ink)">Seize 데스크탑 앱 다운로드</h3>
-          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">macOS · Windows (64-bit · 32-bit) · PyTorch 미의존 · 언제든 100% 원복 가능</p>
-        </div>
+      <div class="modal-head" style="align-items:center">
+        <h3 id="dlModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-0.025em;color:var(--ink)">Seize 다운로드</h3>
         <button class="modal-close" type="button" onclick="closeModal('downloadModal')" aria-label="닫기">✕</button>
-      </div>
-
-      <div class="seg-track" style="margin-bottom:16px;flex-wrap:wrap">
-        <button class="seg-btn is-active" type="button" data-dl="desktop" onclick="setDownloadTab('desktop')" style="padding:6px 14px;font-size:12.5px">데스크탑 앱 (macOS · Windows)</button>
-        <button class="seg-btn" type="button" data-dl="cli" onclick="setDownloadTab('cli')" style="padding:6px 14px;font-size:12.5px">Python CLI</button>
-        <button class="seg-btn" type="button" data-dl="enterprise" onclick="setDownloadTab('enterprise')" style="padding:6px 14px;font-size:12.5px">Enterprise</button>
-        <button class="seg-btn" type="button" data-dl="saas" onclick="setDownloadTab('saas')" style="padding:6px 14px;font-size:12.5px">Cloud SaaS</button>
       </div>
 
       <div id="downloadModalBody"></div>
@@ -795,6 +785,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261229-4"></script>
+  <script src="app.js?v=20261229-5"></script>
 </body>
 </html>
