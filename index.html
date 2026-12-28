@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seize — AI는 자유롭게, 위험만 조용히 걸러내는 능동 보안 플랫폼</title>
+  <meta name="description" content="Claude Code, Cursor, Gemini CLI, Codex, MCP 및 ChatGPT·Claude 웹 앞단에서 자격증명·PII·소스코드 유출과 악성 스킬·파괴적 명령을 2.64ms 로컬 검사로 차단하는 Aegis 능동 보안 플랫폼 Seize." />
+  <meta property="og:title" content="Seize — Aegis Active AI Security Platform" />
+  <meta property="og:description" content="AI는 자유롭게, 위험만 조용히 걸러냅니다. 2.64ms 로컬 검사 · 10초 3줄 요약 승인 · 17종 인포스틸러 전수 차단 · Zero-Exposure 키 볼트." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       FIXED TOP NAVIGATION (Transparent over Sky Hero -> Crisp White on Scroll)
+       ====================================================================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="outer-wrap nav-inner">
+      <a href="#top" class="brand-link" aria-label="Seize 홈">
+        <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5L23.5 6.4V13.8C23.5 19.6 19.5 24.1 14 26C8.5 24.1 4.5 19.6 4.5 13.8V6.4L14 2.5Z" stroke="#08182C" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="14" cy="13.8" r="3.4" stroke="#049BFF" stroke-width="1.8"/>
+          <path d="M14 6.8V10.2M14 17.4V20.6M7.2 13.8H10.4M17.6 13.8H20.8" stroke="#08182C" stroke-width="1.45" stroke-linecap="round"/>
+        </svg>
+        <span>Seize</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a class="nav-link" href="#capabilities">기능</a>
+        <a class="nav-link" href="#vault">볼트 &amp; 격리</a>
+        <a class="nav-link" href="#active-defense">능동 방어</a>
+        <a class="nav-link" href="#privacy">프라이버시</a>
+        <a class="nav-link" href="#pricing">요금제</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="nav-ghost-link" type="button" onclick="openAuditModal()">성숙도 보고서</button>
+        <button class="btn-pill btn-pill--sm" type="button" onclick="openDownloadModal('windows')">다운로드</button>
+        <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#capabilities" onclick="closeMobileMenu()">기능</a>
+    <a href="#vault" onclick="closeMobileMenu()">볼트 &amp; 격리</a>
+    <a href="#active-defense" onclick="closeMobileMenu()">능동 방어</a>
+    <a href="#privacy" onclick="closeMobileMenu()">프라이버시</a>
+    <a href="#pricing" onclick="closeMobileMenu()">요금제</a>
+    <button class="btn-pill" style="margin-top:6px;width:100%" type="button" onclick="closeMobileMenu(); openDownloadModal('windows')">Windows용 Seize 시작하기</button>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 1: CALM SKY-LIT HERO + INTERACTIVE SEIZE STUDIO WINDOW
+       ====================================================================== -->
+  <section class="hero-section" id="top">
+    <img class="hero-bg-image" src="assets/hero-sky.jpg" alt="" aria-hidden="true" />
+
+    <div class="outer-wrap hero-content">
+      <button class="announce-pill" type="button" onclick="openAuditModal()">
+        <span class="announce-dot" aria-hidden="true"></span>
+        <span>Aegis v0.1.0 · 1,640/1,640 테스트 통과 · 6트랙 적대적 감사 완료</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <h1 class="hero-h1">
+        AI는 자유롭게,<br />위험만 조용히 걸러냅니다.
+      </h1>
+
+      <div class="hero-cta-row">
+        <button class="btn-pill" type="button" onclick="openDownloadModal('windows')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.8 4.4V11.6H3V5.5ZM11.9 4.2L21 3V11.6H11.9V4.2ZM3 12.6H10.8V19.7L3 18.6V12.6ZM11.9 12.6H21V21L11.9 19.8V12.6Z"/></svg>
+          <span>Windows용 Seize 다운로드</span>
+        </button>
+        <button class="btn-pill btn-pill--ghost" type="button" onclick="openDownloadModal('cli')">
+          <span>CLI · Enterprise 시작하기</span>
+        </button>
+      </div>
+
+      <!-- Scaled Floating Desktop Window Mockup (Interactive Local Engine Simulation) -->
+      <div class="hero-window-stage">
+        <div class="mac-window" role="region" aria-label="Seize Studio 실시간 검사 시뮬레이터">
+          <!-- Left Frosted Sidebar -->
+          <aside class="mac-sidebar">
+            <div class="traffic-row">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl tl--red"></span>
+                <span class="tl tl--yellow"></span>
+                <span class="tl tl--green"></span>
+              </div>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(8,24,44,0.45)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            </div>
+
+            <div class="pinned-tiles">
+              <button class="pinned-tile" type="button" onclick="triggerHeroScenario('allow')" title="정상 개발 명령 테스트">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#08182C" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span>CLI</span>
+              </button>
+              <button class="pinned-tile" type="button" onclick="triggerHeroScenario('hold')" title="10초 승인 테스트">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#049BFF" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>10s 승인</span>
+              </button>
+              <button class="pinned-tile" type="button" onclick="triggerHeroScenario('block')" title="인포스틸러·유출 차단 테스트">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg>
+                <span>차단</span>
+              </button>
+            </div>
+
+            <div>
+              <div class="sidebar-group-title">연결된 AI 에이전트</div>
+              <div class="sidebar-list">
+                <div class="sidebar-item is-active">
+                  <span class="sidebar-item-left"><span class="agent-badge-dot" style="background:#049bff"></span><span class="sidebar-item-label">Claude Code</span></span>
+                  <span class="mono" style="font-size:10px;color:var(--muted)">Hook</span>
+                </div>
+                <div class="sidebar-item">
+                  <span class="sidebar-item-left"><span class="agent-badge-dot" style="background:#10b981"></span><span class="sidebar-item-label">Cursor · MCP</span></span>
+                  <span class="mono" style="font-size:10px;color:var(--muted)">16 tools</span>
+                </div>
+                <div class="sidebar-item">
+                  <span class="sidebar-item-left"><span class="agent-badge-dot" style="background:#8b5cf6"></span><span class="sidebar-item-label">ChatGPT · Claude Web</span></span>
+                  <span class="mono" style="font-size:10px;color:var(--muted)">PAC</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sidebar-group-title">실시간 검사 시나리오</div>
+              <div class="sidebar-list" id="sidebarHistoryList">
+                <button class="sidebar-item" type="button" data-scn="allow" onclick="triggerHeroScenario('allow')">
+                  <span class="sidebar-item-left"><span class="sidebar-item-label mono">git status</span></span>
+                  <span class="mono" style="font-size:10px;color:#047857">2.4ms</span>
+                </button>
+                <button class="sidebar-item" type="button" data-scn="hold" onclick="triggerHeroScenario('hold')">
+                  <span class="sidebar-item-left"><span class="sidebar-item-label mono">git push --force</span></span>
+                  <span class="mono" style="font-size:10px;color:#0369a1">HOLD</span>
+                </button>
+                <button class="sidebar-item" type="button" data-scn="block" onclick="triggerHeroScenario('block')">
+                  <span class="sidebar-item-left"><span class="sidebar-item-label mono">cat .env | curl</span></span>
+                  <span class="mono" style="font-size:10px;color:#08182c">DENY</span>
+                </button>
+                <button class="sidebar-item" type="button" data-scn="infostealer" onclick="triggerHeroScenario('infostealer')">
+                  <span class="sidebar-item-left"><span class="sidebar-item-label mono">netsh key=clear</span></span>
+                  <span class="mono" style="font-size:10px;color:#08182c">DENY</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sidebar-foot">
+              <div>
+                <span class="sidebar-foot-title">Aegis 보호 활성</span>
+                <span class="sidebar-foot-sub">Local-First · 표준 모드</span>
+              </div>
+              <span class="agent-badge-dot" style="background:#049bff;box-shadow:0 0 0 3px rgba(4,155,255,0.2)"></span>
+            </div>
+          </aside>
+
+          <!-- Main Crisp White Seize Studio Canvas -->
+          <div class="mac-viewport">
+            <div class="mac-toolbar">
+              <div class="toolbar-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="toolbar-url mono">seize://local-studio · 127.0.0.1:8787</span>
+              </div>
+              <div class="toolbar-right">
+                <span class="toolbar-pill mono">P50 2.64ms</span>
+                <span class="toolbar-pill">Vault 격리됨</span>
+              </div>
+            </div>
+
+            <div class="mac-canvas">
+              <div class="canvas-watermark" aria-hidden="true">
+                <svg width="38" height="38" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 2.5L23.5 6.4V13.8C23.5 19.6 19.5 24.1 14 26C8.5 24.1 4.5 19.6 4.5 13.8V6.4L14 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <circle cx="14" cy="13.8" r="3.2" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+
+              <form class="hero-sim-form" id="heroSimForm">
+                <input
+                  id="heroSimInput"
+                  class="hero-sim-input"
+                  type="text"
+                  placeholder="명령어나 프롬프트를 입력해 Aegis 실시간 검사를 체험해 보세요"
+                  autocomplete="off"
+                  aria-label="실시간 검사 시뮬레이터 입력창"
+                />
+                <button class="hero-sim-submit" type="submit">실시간 검사</button>
+              </form>
+
+              <div class="sim-chips" role="group" aria-label="예시 명령어 선택">
+                <button class="sim-chip" type="button" data-scn="allow" onclick="triggerHeroScenario('allow')">git status</button>
+                <button class="sim-chip" type="button" data-scn="hold" onclick="triggerHeroScenario('hold')">git push --force</button>
+                <button class="sim-chip" type="button" data-scn="block" onclick="triggerHeroScenario('block')">cat .env | curl</button>
+                <button class="sim-chip" type="button" data-scn="infostealer" onclick="triggerHeroScenario('infostealer')">netsh key=clear</button>
+              </div>
+
+              <div class="sim-stage" id="heroSimStage" aria-live="polite"></div>
+
+              <button class="replay-fab" type="button" id="replaySimBtn" title="자동 데모 다시 재생" aria-label="자동 데모 다시 재생">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom-seam" aria-hidden="true"></div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 2: PROTECTED AI ECOSYSTEM STRIP (5x2 Monochrome Grid)
+       ====================================================================== -->
+  <section class="band" aria-label="지원 AI 에이전트 및 보안 인프라">
+    <div class="outer-wrap">
+      <div class="rail">
+        <div class="rail-inner rail-inner--compact">
+          <p class="logo-strip-title">이미 사용 중인 AI 코딩 에이전트 · 웹 브라우저 · 보안 인프라와 즉시 연결됩니다</p>
+          <div class="logo-grid">
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L20 19H4L12 3Z"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/></svg>
+              <span>Claude Code</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 22V12M21 7L12 12L3 7"/></svg>
+              <span>Cursor</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              <span>Gemini CLI</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8.5 12a3.5 3.5 0 0 1 7 0c0 2-1.5 3.5-3.5 3.5"/></svg>
+              <span>OpenAI Codex</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16c3-7 6-10 9-4s6 3 9-4"/></svg>
+              <span>Windsurf</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <span>ChatGPT Web</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h4a2 2 0 0 1 2 2V13"/></svg>
+              <span>MCP Protocol</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3z"/><rect x="7" y="8" width="3" height="3"/><rect x="11" y="8" width="3" height="3"/><rect x="15" y="8" width="3" height="3"/></svg>
+              <span>Docker Egress</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>HashiCorp · KMS</span>
+            </div>
+            <div class="eco-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Splunk · Datadog</span>
+            </div>
+          </div>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3: ZERO-SETUP PROTECTION + 3-COL SHARP CARDS + VERIFIED BENCHMARKS
+       ====================================================================== -->
+  <section class="band band--wash" id="capabilities">
+    <div class="outer-wrap">
+      <div class="rail">
+        <div class="rail-inner">
+          <div class="section-head--center">
+            <h2 class="section-h2">모든 AI 도구와 컨텍스트.<br />복잡한 설정 없이.</h2>
+
+            <!-- Perspective-Tilted 3x8 Protected Surface Icon Grid -->
+            <div class="tilted-grid-wrap" aria-hidden="true">
+              <div class="tilted-grid" id="tiltedIconGrid"></div>
+            </div>
+
+            <p class="section-sub">
+              원커맨드 자동 격리(<span class="mono" style="font-size:0.9em;color:var(--ink)">seize install</span>)로 포트 충돌 해소,
+              브라우저 AI 도메인 필터, 에이전트 훅, OS 격리 계층까지 비파괴로 연결합니다.
+            </p>
+          </div>
+
+          <!-- 3-Column Sharp Architectural Feature Cards (#ededed) -->
+          <div class="cards-3">
+            <!-- Card 1: 10s Approval -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                    <span class="mini-tag mini-tag--blue">10초 승인 대기 · 08s</span>
+                    <span class="mono" style="font-size:10.5px;color:var(--muted)">2.64ms</span>
+                  </div>
+                  <div style="height:2.5px;background:var(--neutral-100);margin-bottom:10px;overflow:hidden">
+                    <div style="width:76%;height:100%;background:var(--brand)"></div>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--ink);display:flex;flex-direction:column;gap:5px;margin-bottom:11px">
+                    <div><span class="mono" style="color:var(--muted-light);margin-right:6px">01</span>원격 브랜치 강제 덮어쓰기 감지</div>
+                    <div><span class="mono" style="color:var(--muted-light);margin-right:6px">02</span>대상: <span class="mono">origin/main</span> (보호 브랜치)</div>
+                    <div><span class="mono" style="color:var(--muted-light);margin-right:6px">03</span>미응답 시 10초 후 자동 차단</div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;gap:6px">
+                    <span class="mini-tag mini-tag--soft">Esc 차단</span>
+                    <span class="mini-tag mini-tag--block">Enter 1회 허용</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">평소엔 무지연, 위험할 때만 10초 승인</h3>
+              <p class="feat-desc">
+                정상 개발 작업은 2.64ms 내에 조용히 통과하고, 파괴적 명령이나 외부 반출 시도에만 3줄 요약 승인 카드를 띄웁니다. 응답이 없으면 안전하게 자동 차단(Fail-Closed)됩니다.
+              </p>
+            </article>
+
+            <!-- Card 2: 17 Infostealer Shield -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                    <strong style="font-size:11.5px;color:var(--ink)">On-Device Infostealer Shield</strong>
+                    <span class="mini-tag mini-tag--ok">오탐 0%</span>
+                  </div>
+                  <div class="mini-row">
+                    <span class="mono" style="font-size:11px;color:var(--ink)">Chrome · Edge Login Data</span>
+                    <span class="mini-tag mini-tag--block">BLOCKED</span>
+                  </div>
+                  <div class="mini-row">
+                    <span class="mono" style="font-size:11px;color:var(--ink)">netsh wlan key=clear</span>
+                    <span class="mini-tag mini-tag--block">BLOCKED</span>
+                  </div>
+                  <div class="mini-row">
+                    <span class="mono" style="font-size:11px;color:var(--ink)">~/.aws · gh/hosts.yml</span>
+                    <span class="mini-tag mini-tag--block">BLOCKED</span>
+                  </div>
+                  <div class="mini-row">
+                    <span class="mono" style="font-size:11px;color:var(--ink)">Discord · 1Password</span>
+                    <span class="mini-tag mini-tag--block">BLOCKED</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">17종 온디바이스 인포스틸러 전수 차단</h3>
+              <p class="feat-desc">
+                브라우저 7종 쿠키·세션, Wi-Fi 비밀번호, Windows Vault/DPAPI, 메신저, 비밀번호 관리자, CLI 토큰, 클립보드, 암호화폐 지갑 탈취 17개 벡터를 정상 개발 오탐 0%로 막아냅니다.
+              </p>
+            </article>
+
+            <!-- Card 3: Supply-Chain & Honeypot -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+                    <strong style="font-size:11.5px;color:var(--ink)">Supply-Chain Sentinel</strong>
+                    <span class="mono" style="font-size:10.5px;color:var(--brand-content)">17.62ms / 250KB</span>
+                  </div>
+                  <div style="background:var(--neutral-50);border:1px solid rgba(10,10,10,0.06);border-radius:8px;padding:9px 10px;margin-bottom:8px">
+                    <div class="mono" style="font-size:10.5px;color:var(--muted)">SKILL.md · mcp.json 정적 + 허니팟 동적 기폭</div>
+                    <div style="font-size:11.5px;color:var(--ink);margin-top:4px;font-weight:560">미끼 파일 <span class="mono">gh/hosts.yml</span> 접근 포획 → 즉시 격리</div>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)">
+                    <span>안티패딩 선형 O(N) 스캔</span>
+                    <span class="mono" style="color:#047857;font-weight:600">우회 0건</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">GitHub 스킬 · MCP 공급망 면역 &amp; 허니팟</h3>
+              <p class="feat-desc">
+                외부 <span class="mono">SKILL.md</span>와 <span class="mono">mcp.json</span>을 250KB 기준 17.62ms에 검사하고, 은닉 스크립트는 가짜 자격증명 허니팟 기폭기에서 행위 기반으로 즉시 포획·격리합니다.
+              </p>
+            </article>
+          </div>
+
+          <!-- Verified Benchmarks 2-Col Split (53:47 — Mirrors Aside SOTA Chart) -->
+          <div class="bench-split">
+            <div>
+              <h3 class="bench-h3">추측이 아닌 실측으로 검증된 방어 성능.</h3>
+              <p class="bench-copy">
+                Seize의 Aegis 엔진은 화이트박스 17개 우회군, 17종 인포스틸러, 250KB 적대적 공급망 파일,
+                그리고 4-Zone 모의 운영망(EDR·NGFW·SIEM/SOAR) 환경에서 실제 측정된 수치만 공개합니다.
+              </p>
+              <div class="bench-tabs" role="tablist" aria-label="벤치마크 카테고리 선택">
+                <button class="bench-tab is-active" type="button" role="tab" aria-selected="true" data-bench="defense" onclick="setBenchTab('defense')">탐지 · 차단율</button>
+                <button class="bench-tab" type="button" role="tab" aria-selected="false" data-bench="speed" onclick="setBenchTab('speed')">인라인 속도</button>
+                <button class="bench-tab" type="button" role="tab" aria-selected="false" data-bench="soc" onclick="setBenchTab('soc')">4-Zone SOC 실증</button>
+              </div>
+              <div>
+                <button class="dotted-link" type="button" onclick="openAuditModal()">
+                  <span>Rev 3 기술 성숙도 보고서 요약 보기</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="chart-panel" id="benchChartPanel" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Featured Full-Rail 53:47 Audit Proof Block (Mirrors Aside Featured Testimonial Block) -->
+          <div class="featured-proof-card">
+            <div class="proof-left">
+              <div class="proof-badge">
+                <span class="announce-dot" aria-hidden="true"></span>
+                <span>INDEPENDENT ADVERSARIAL AUDIT · 6 TRACKS</span>
+              </div>
+              <blockquote class="proof-quote">
+                “모든 주요 보안 계층은 구현 직후 격리된 적대적 감사 에이전트의 화이트박스 공격을 거쳐
+                발견된 결함을 전량 봉인하고 1,640개 자동화 회귀 테스트로 고정했습니다.”
+              </blockquote>
+              <div class="proof-attr">
+                <strong>AegisGate v0.1.0 · Technical Maturity Audit (Rev 3)</strong>
+                <span>1,640 / 1,640 PASS (0 failures) · TRL 7~8 · Windows 11 실측 기준</span>
+              </div>
+            </div>
+
+            <div class="proof-right">
+              <div class="audit-track-row">
+                <div><span class="audit-track-name">Track A · Enterprise E1~E4</span><span class="audit-track-meta">Forward Proxy · Vault · Fleet · SIEM · 19건 전수 봉인</span></div>
+                <span class="audit-status-pill">VERIFIED_CLEAN</span>
+              </div>
+              <div class="audit-track-row">
+                <div><span class="audit-track-name">Track B · Purple-Team 4-Zone SOC</span><span class="audit-track-meta">EDR · NGFW · SIEM/SOAR 10/10 시나리오 · 유출 0B</span></div>
+                <span class="audit-status-pill">VERIFIED_CLEAN</span>
+              </div>
+              <div class="audit-track-row">
+                <div><span class="audit-track-name">Track C · APS · 5-불변식 · DDoS EMP</span><span class="audit-track-meta">ReDoS O(N) 증명 · Smokescreen 자가 DoS 차단</span></div>
+                <span class="audit-status-pill">VERIFIED_CLEAN</span>
+              </div>
+              <div class="audit-track-row">
+                <div><span class="audit-track-name">Track D · 무충돌 자동 OS 격리</span><span class="audit-track-meta">Win32 AppContainer · Job Object · 정션 탈출 차단</span></div>
+                <span class="audit-status-pill">VERIFIED_CLEAN</span>
+              </div>
+              <div class="audit-track-row">
+                <div><span class="audit-track-name">Track E · 공급망 면역 · 인포스틸러</span><span class="audit-track-meta">17/17 차단 · 250KB 31× 단축 · 정상 오탐 0%</span></div>
+                <span class="audit-status-pill">VERIFIED_CLEAN</span>
+              </div>
+              <div class="audit-track-row">
+                <div><span class="audit-track-name">Track F · 멀티테넌트 Cloud SaaS</span><span class="audit-track-meta">단일테넌트 ~70라우트 404 격리 · Pinned-IP · 27건 패치</span></div>
+                <span class="audit-status-pill">VERIFIED_CLEAN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 4: CREDENTIALS & ZERO-EXPOSURE SEIZE VAULT (LAVENDER #ddd6ff SPLIT)
+       ====================================================================== -->
+  <section class="band" id="vault">
+    <div class="outer-wrap">
+      <div class="rail">
+        <div class="rail-inner" style="padding-bottom:0">
+          <div>
+            <h2 class="section-h2">자격증명은 안전하게 격리하고,<br />AI에는 노출하지 않습니다.</h2>
+            <p class="section-sub">
+              API 키와 비밀값을 AI 프롬프트나 컨텍스트에 넘기지 않고 프록시 경계에서만 주입하며,
+              응답 스트림(Gzip·SSE 포함)에 되돌아오는 시크릿 에코까지 실시간 마스킹합니다.
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <!-- Card 1 -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window">
+                  <div style="font-size:11px;color:var(--muted);margin-bottom:8px">에이전트 요청 (원본 키 미노출)</div>
+                  <div class="mono" style="background:var(--neutral-100);padding:8px 10px;border-radius:8px;font-size:11px;color:var(--ink);margin-bottom:8px">
+                    Authorization: Bearer <span style="color:var(--brand-content);font-weight:600">{{VAULT:STRIPE_KEY}}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px">
+                    <span style="color:var(--muted)">프록시 경계 주입 · SSE 에코 제거</span>
+                    <span class="mini-tag mini-tag--ok">누출 0B</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">AI 눈에 보이지 않는 Zero-Exposure 시크릿</h3>
+              <p class="feat-desc">
+                에이전트는 별칭 토큰만 참조하고 실제 키는 Seize 프록시가 전송 직전에 주입합니다. 모델 컨텍스트나 로그, Gzip·SSE 스트림으로 원본 키가 새어 나가지 않습니다.
+              </p>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window" style="display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px">
+                  <div style="background:var(--neutral-50);border:1px solid rgba(10,10,10,0.06);border-radius:8px;padding:8px 9px">
+                    <div style="font-weight:600;font-size:11px;color:var(--ink);white-space:nowrap">OS Keyring</div>
+                    <div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">Credential Locker</div>
+                  </div>
+                  <div style="background:var(--neutral-50);border:1px solid rgba(10,10,10,0.06);border-radius:8px;padding:8px 9px">
+                    <div style="font-weight:600;font-size:11px;color:var(--ink);white-space:nowrap">AES-256-GCM</div>
+                    <div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">Scrypt (2¹⁷) + AAD</div>
+                  </div>
+                  <div style="background:var(--neutral-50);border:1px solid rgba(10,10,10,0.06);border-radius:8px;padding:8px 9px">
+                    <div style="font-weight:600;font-size:11px;color:var(--ink);white-space:nowrap">HashiCorp KV</div>
+                    <div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">HTTPS + IMDS 차단</div>
+                  </div>
+                  <div style="background:var(--neutral-50);border:1px solid rgba(10,10,10,0.06);border-radius:8px;padding:8px 9px">
+                    <div style="font-weight:600;font-size:11px;color:var(--ink);white-space:nowrap">Cloud KMS</div>
+                    <div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">Envelope · 회전</div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">기존 키체인 · 기업 Vault 백엔드 그대로</h3>
+              <p class="feat-desc">
+                개인 PC에서는 OS 키체인에, 기업 환경에서는 AES-256-GCM·HashiCorp Vault KV v2·Cloud KMS 엔벨로프에 TTL·경로 격리·무중단 로테이션과 함께 연동합니다.
+              </p>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window mono" style="font-size:10.5px;line-height:1.7">
+                  <div style="display:flex;justify-content:space-between;color:var(--muted);border-bottom:1px solid rgba(10,10,10,0.07);padding-bottom:6px;margin-bottom:6px">
+                    <span>AUDIT LEDGER</span>
+                    <span style="color:#047857;font-weight:600">SHA-256 VERIFIED</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between"><span>#0148 claude-code · git diff</span><span style="color:#047857">ALLOW</span></div>
+                  <div style="display:flex;justify-content:space-between"><span>#0149 skill-run · .env read</span><span style="color:var(--ink);font-weight:600">DENY</span></div>
+                  <div style="display:flex;justify-content:space-between"><span>#0150 proxy · vault inject</span><span style="color:var(--brand-content)">REDACTED</span></div>
+                  <div style="display:flex;justify-content:space-between;color:var(--muted);margin-top:5px;padding-top:5px;border-top:1px solid rgba(10,10,10,0.06)">
+                    <span>RFC 6962 Merkle Root</span>
+                    <span>9a4f…c82e</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">모든 접근을 SHA-256 해시 체인으로 봉인</h3>
+              <p class="feat-desc">
+                누가 어떤 시크릿과 명령을 호출했는지 모든 판단이 위변조 방지 해시 체인과 RFC 6962 Merkle 트리로 기록되며, <span class="mono">.aegisgate/*</span> 자체 변조 시도도 즉시 차단됩니다.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Seize Vault 50/50 Signature Split (White Left + Pastel Lavender #ddd6ff Right) -->
+        <div class="vault-split">
+          <div class="vault-left">
+            <h3 class="two-tone-h3">
+              Seize Vault,
+              <span>AI 에이전트를 위해 설계된 첫 무노출 시크릿 볼트.</span>
+            </h3>
+            <div>
+              <p class="bench-copy" style="margin-bottom:14px">
+                관리자 권한(UAC) 없이 동작하는 Win32 AppContainer, <span class="mono">CREATE_SUSPENDED</span> Job Object,
+                Python/Node <span class="mono">RuntimeSocketGuard</span>가 결합되어 에이전트가 비밀 파일을 읽거나
+                직통 소켓으로 외부 전송을 시도해도 OS·프록시 이중 경계에서 0B로 봉쇄합니다.
+              </p>
+              <button class="dotted-link" type="button" onclick="openDownloadModal('cli')">
+                <span>격리 실행 명령어 확인하기</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="vault-right">
+            <div class="vault-bubble">
+              프로덕션 API로 이번 달 결제 내역 요약하고 슬랙에 공유해줘.
+            </div>
+            <div class="vault-modal-mock">
+              <div class="vault-modal-head">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700">SZ</span>
+                  <strong style="font-size:13.5px;color:var(--ink)">Seize Vault 경계 주입</strong>
+                </div>
+                <span class="mini-tag mini-tag--ok">Zero-Exposure</span>
+              </div>
+              <div class="vault-field">
+                <span style="color:var(--muted)">대상 도메인</span>
+                <strong class="mono" style="color:var(--ink)">api.stripe.com (허용됨)</strong>
+              </div>
+              <div class="vault-field">
+                <span style="color:var(--muted)">시크릿 별칭</span>
+                <span class="mono" style="color:var(--ink)">STRIPE_READONLY · ••••••••</span>
+              </div>
+              <div class="vault-field" style="margin-bottom:14px">
+                <span style="color:var(--muted)">격리 계층</span>
+                <span class="mono" style="color:var(--brand-content);font-weight:600">AppContainer + Forward Proxy</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted)">
+                <span>원본 키 AI 컨텍스트 미전달</span>
+                <span class="mono" style="color:var(--ink);font-weight:600">TTL 15m · 감사 기록됨</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 5: BROWSER SHIELD + APS + MCP COMMANDER (PASTEL SKY #dff2fe) + 3 PROFILES
+       ====================================================================== -->
+  <section class="band" id="active-defense">
+    <div class="outer-wrap">
+      <div class="rail">
+        <div class="rail-inner">
+          <div>
+            <h2 class="section-h2">설치 1분, 기존 브라우저와<br />AI에서 바로 지휘하세요.</h2>
+            <p class="section-sub">
+              확장 프로그램 설치 없이 웹 AI 대화를 보호하고, Aegis 능동 방어(APS)가 반복 공격을 스스로 학습하며,
+              평소 쓰는 AI 채팅창에서 내 PC 보안까지 직접 점검할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <!-- Card 1: Browser Shield -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+                    <strong style="font-size:11.5px;color:var(--ink)">Sidecar Browser Shield</strong>
+                    <span class="mini-tag mini-tag--blue">Fail-Open PAC</span>
+                  </div>
+                  <div class="mini-row">
+                    <span style="font-size:11.5px;color:var(--ink)">ChatGPT · Claude · Gemini</span>
+                    <span class="mini-tag mini-tag--blue">Seize 필터</span>
+                  </div>
+                  <div class="mini-row">
+                    <span style="font-size:11.5px;color:var(--muted)">은행 · 유튜브 · 일반 웹</span>
+                    <span class="mini-tag mini-tag--soft">100% 직통</span>
+                  </div>
+                  <div style="margin-top:9px;font-size:11px;color:var(--muted)">
+                    Seize를 종료해도 <span class="mono">DIRECT</span> 폴백으로 인터넷이 끊기지 않습니다.
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">확장 없이 웹 AI 도메인만 선택 보호</h3>
+              <p class="feat-desc">
+                스위치 하나로 Chrome·Edge의 ChatGPT, Claude, Gemini, Perplexity, Grok 도메인만 로컬 CA로 검사합니다. 프롬프트 개인정보 유출과 응답 속 프롬프트 인젝션을 동시 차단합니다.
+              </p>
+            </article>
+
+            <!-- Card 2: Aegis APS 4-Layer -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <div class="mini-window">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                    <strong style="font-size:11.5px;color:var(--ink)">Aegis APS (LinUCB)</strong>
+                    <span class="mono" style="font-size:10.5px;color:var(--muted)">4-Layer Reflex</span>
+                  </div>
+                  <div class="mini-row">
+                    <span style="font-size:11px"><strong class="mono" style="color:var(--muted-light);margin-right:5px">L1</strong>Welford·Markov 레이더</span>
+                    <span class="mini-tag mini-tag--soft">DEFCON 5</span>
+                  </div>
+                  <div class="mini-row">
+                    <span style="font-size:11px"><strong class="mono" style="color:var(--muted-light);margin-right:5px">L2</strong>Tarpit · 동적 허니토큰</span>
+                    <span class="mini-tag mini-tag--blue">SOFT-KILL</span>
+                  </div>
+                  <div class="mini-row">
+                    <span style="font-size:11px"><strong class="mono" style="color:var(--muted-light);margin-right:5px">L3</strong>터널 절단 · 핀포인트 FW</span>
+                    <span class="mini-tag mini-tag--block">HARD-KILL</span>
+                  </div>
+                  <div class="mini-row">
+                    <span style="font-size:11px"><strong class="mono" style="color:var(--muted-light);margin-right:5px">L4</strong>HMAC 블랙박스 봉인</span>
+                    <span class="mini-tag mini-tag--ok">SEALED</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">공격 패턴에 맞춰 진화하는 Aegis 능동 방어</h3>
+              <p class="feat-desc">
+                정적 규칙을 넘어 온라인 분포 이상 탐지와 12×12 Contextual LinUCB 정책 학습기가 지연 타르핏, 추적형 허니토큰, 진행 중 CONNECT 터널 즉시 절단까지 단계적으로 대응합니다.
+              </p>
+            </article>
+
+            <!-- Card 3: MCP Commander in Pastel Sky Blue (#dff2fe, Mirrors Aside Card 3) -->
+            <article class="feat-card">
+              <div class="feat-frame feat-frame--sky">
+                <div class="mini-window" style="box-shadow:var(--shadow-float)">
+                  <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px">
+                    <span style="width:20px;height:20px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700">AI</span>
+                    <strong style="font-size:11.5px;color:var(--ink)">Claude / Cursor · Aegis MCP</strong>
+                  </div>
+                  <div style="background:var(--neutral-50);border-radius:8px;padding:8px 10px;font-size:11.5px;color:var(--ink);margin-bottom:8px">
+                    “내 PC의 현재 Seize 보안 상태와 설치된 AI 스킬 취약점을 점검해 요약해줘.”
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px">
+                    <span class="mono" style="color:var(--brand-content);font-weight:600">aegis_security_posture</span>
+                    <span class="mini-tag mini-tag--ok">16종 도구</span>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feat-title">평소 쓰는 AI에서 내 PC 보안까지 지휘</h3>
+              <p class="feat-desc">
+                원클릭 Aegis MCP Commander(조회·진단 10종 즉시 실행, 방어 강화 6종 10초 승인)를 연결하세요. 비대칭 래칫으로 AI가 스스로 보안을 끄거나 원본 키를 읽는 것은 원천 차단됩니다.
+              </p>
+            </article>
+          </div>
+
+          <!-- Full-Rail Showcase Card: 3 Deployment Profiles (#f4f4f5, Mirrors Aside "Team of Capable Agents") -->
+          <div class="profiles-showcase" id="profiles">
+            <div class="profile-orbs" role="tablist" aria-label="Seize 운영 프로필 선택">
+              <button class="profile-orb-btn is-active" type="button" role="tab" aria-selected="true" data-profile="personal" onclick="setProfileTab('personal')">
+                <div class="orb-sphere orb-sphere--personal">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <strong style="font-size:14.5px;color:var(--ink);display:block">Personal Studio</strong>
+                  <span style="font-size:12px;color:var(--muted)">100% 로컬 오프라인 · Seize.exe</span>
+                </div>
+              </button>
+
+              <button class="profile-orb-btn" type="button" role="tab" aria-selected="false" data-profile="enterprise" onclick="setProfileTab('enterprise')">
+                <div class="orb-sphere orb-sphere--enterprise">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><line x1="7" y1="6.5" x2="7.01" y2="6.5"/><line x1="7" y1="17.5" x2="7.01" y2="17.5"/></svg>
+                </div>
+                <div>
+                  <strong style="font-size:14.5px;color:var(--ink);display:block">Enterprise SOC</strong>
+                  <span style="font-size:12px;color:var(--muted)">E1~E4 거버넌스 · 전사 온프레미스</span>
+                </div>
+              </button>
+
+              <button class="profile-orb-btn" type="button" role="tab" aria-selected="false" data-profile="saas" onclick="setProfileTab('saas')">
+                <div class="orb-sphere orb-sphere--saas">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                </div>
+                <div>
+                  <strong style="font-size:14.5px;color:var(--ink);display:block">Seize Cloud SaaS</strong>
+                  <span style="font-size:12px;color:var(--muted)">멀티테넌트 플리트 · 원커맨드 합류</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="profile-detail-grid" id="profileDetailGrid" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 6: PRIVACY & ARCHITECTURAL GUARANTEES (3x ISOMETRIC DIAGRAMS ON #ededed)
+       ====================================================================== -->
+  <section class="band" id="privacy">
+    <div class="outer-wrap">
+      <div class="rail">
+        <div class="rail-inner">
+          <div class="section-head--center">
+            <button class="eyebrow-link" type="button" onclick="openAuditModal()">
+              <span>Security &amp; Privacy</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <h2 class="section-h2">실제 소스코드와 키를 믿고<br />맡길 수 있는 아키텍처.</h2>
+            <p class="section-sub">
+              로컬 우선 실행, 공격 시그니처에 의존하지 않는 5-불변식 가상 패치,
+              그리고 5대 국제 보안 컴플라이언스 증적 생성을 기본 내장했습니다.
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <!-- Diagram 1: Local-First Enclave -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <svg viewBox="0 0 320 240" width="100%" height="100%" fill="none" aria-label="100% 로컬 실행 구조 다이어그램">
+                  <!-- Isometric Base Plane -->
+                  <polygon points="160,52 268,108 160,164 52,108" fill="#FFFFFF" stroke="#08182C" stroke-opacity="0.16" stroke-width="1.2"/>
+                  <polygon points="160,164 268,108 268,122 160,178" fill="#E2E8F0" stroke="#08182C" stroke-opacity="0.14" stroke-width="1.2"/>
+                  <polygon points="160,164 52,108 52,122 160,178" fill="#F1F5F9" stroke="#08182C" stroke-opacity="0.14" stroke-width="1.2"/>
+                  <!-- Inner Enclave Cube -->
+                  <polygon points="160,78 214,106 160,134 106,106" fill="#DFF2FE" stroke="#049BFF" stroke-width="1.5"/>
+                  <path d="M160 88L178 96V109C178 119 170 126 160 129C150 126 142 119 142 109V96L160 88Z" fill="#FFFFFF" stroke="#08182C" stroke-width="1.6"/>
+                  <path d="M154 109L158 113L167 104" stroke="#049BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Boundary Labels -->
+                  <rect x="74" y="192" width="172" height="24" rx="12" fill="#FFFFFF" stroke="#08182C" stroke-opacity="0.1"/>
+                  <text x="160" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#08182C">127.0.0.1 · EXTERNAL 0B</text>
+                </svg>
+              </div>
+              <h3 class="feat-title">기본값은 100% 로컬 · 외부 전송 0B</h3>
+              <p class="feat-desc">
+                Personal Studio는 PyTorch·클라우드 의존 없이 내 PC에서 25.26초 만에 설치되며, 프롬프트·소스코드·시크릿을 외부 서버로 단 1바이트도 보내지 않습니다.
+              </p>
+            </article>
+
+            <!-- Diagram 2: 5-Invariant + DDoS EMP -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <svg viewBox="0 0 320 240" width="100%" height="100%" fill="none" aria-label="5-불변식 가상 패치 및 DDoS EMP 다이어그램">
+                  <!-- Concentric Hex Layers -->
+                  <polygon points="160,38 232,78 232,158 160,198 88,158 88,78" fill="#FFFFFF" stroke="#08182C" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <polygon points="160,62 210,90 210,146 160,174 110,146 110,90" fill="#FFFFFF" stroke="#049BFF" stroke-width="1.5"/>
+                  <!-- 5 Invariant Nodes -->
+                  <circle cx="160" cy="62" r="5" fill="#049BFF"/>
+                  <circle cx="210" cy="98" r="5" fill="#08182C"/>
+                  <circle cx="192" cy="158" r="5" fill="#08182C"/>
+                  <circle cx="128" cy="158" r="5" fill="#08182C"/>
+                  <circle cx="110" cy="98" r="5" fill="#08182C"/>
+                  <text x="160" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#08182C">5 INVARIANTS</text>
+                  <text x="160" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#535D6C">VIRTUAL PATCH · EMP</text>
+                  <rect x="66" y="198" width="188" height="22" rx="11" fill="#08182C"/>
+                  <text x="160" y="212.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">ZERO-DAY STRUCTURAL FENCE</text>
+                </svg>
+              </div>
+              <h3 class="feat-title">5-불변식 화이트해커 &amp; 2-Tier DDoS EMP</h3>
+              <p class="feat-desc">
+                권한 지배·테넌트 비간섭·경로/SSRF·상태 전이·동시성 레이스 5대 보안 불변식으로 알려지지 않은 0-day를 탐지해 가상 패치를 자동 합성하고, 2-Tier DDoS EMP와 수학 난제 미끼로 자동화 봇을 무력화합니다.
+              </p>
+            </article>
+
+            <!-- Diagram 3: Compliance & Merkle -->
+            <article class="feat-card">
+              <div class="feat-frame">
+                <svg viewBox="0 0 320 240" width="100%" height="100%" fill="none" aria-label="컴플라이언스 증적 및 Merkle 트리 다이어그램">
+                  <!-- Merkle Tree Structure -->
+                  <rect x="116" y="42" width="88" height="28" rx="6" fill="#08182C"/>
+                  <text x="160" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">Ed25519 ROOT</text>
+                  <path d="M160 70V92M160 92L98 112M160 92L222 112" stroke="#08182C" stroke-opacity="0.3" stroke-width="1.4"/>
+                  <rect x="54" y="112" width="88" height="26" rx="6" fill="#FFFFFF" stroke="#049BFF" stroke-width="1.4"/>
+                  <text x="98" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#08182C">RFC 6962 L</text>
+                  <rect x="178" y="112" width="88" height="26" rx="6" fill="#FFFFFF" stroke="#049BFF" stroke-width="1.4"/>
+                  <text x="222" y="129" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#08182C">RFC 6962 R</text>
+                  <!-- Compliance Badges -->
+                  <g font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#08182C">
+                    <rect x="34" y="164" width="60" height="24" rx="12" fill="#FFFFFF" stroke="#08182C" stroke-opacity="0.12"/><text x="64" y="179.5" text-anchor="middle">ISMS-P</text>
+                    <rect x="102" y="164" width="54" height="24" rx="12" fill="#FFFFFF" stroke="#08182C" stroke-opacity="0.12"/><text x="129" y="179.5" text-anchor="middle">SOC2</text>
+                    <rect x="164" y="164" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#08182C" stroke-opacity="0.12"/><text x="197" y="179.5" text-anchor="middle">ISO27001</text>
+                    <rect x="238" y="164" width="48" height="24" rx="12" fill="#FFFFFF" stroke="#08182C" stroke-opacity="0.12"/><text x="262" y="179.5" text-anchor="middle">AI Act</text>
+                  </g>
+                  <text x="160" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#535D6C">OWASP Agentic Top 10 · SIEM WAL Outbox</text>
+                </svg>
+              </div>
+              <h3 class="feat-title">5대 글로벌 컴플라이언스 원클릭 증적</h3>
+              <p class="feat-desc">
+                ISMS-P, ISO27001, SOC2, OWASP Agentic, EU AI Act 증적 리포트를 Ed25519 서명 HTML/JSON으로 즉시 출력하고, SQLite WAL 아웃박스로 SIEM 장애 시에도 0건 유실로 적재합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 7: TRANSPARENT PRICING & HONEST SECURITY BOUNDARY
+       ====================================================================== -->
+  <section class="band" id="pricing">
+    <div class="outer-wrap">
+      <div class="rail">
+        <div class="rail-inner">
+          <div class="section-head--center">
+            <h2 class="section-h2">투명한 요금제와 정직한 성숙도 기준.</h2>
+            <p class="section-sub">
+              개인 개발자 로컬 에디션부터 멀티테넌트 Cloud SaaS, 대기업 전사 SOC 플리트까지
+              규모에 맞춰 즉시 시작하고 언제든 클릭 한 번으로 원복할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Free -->
+            <article class="plan-card">
+              <div>
+                <div class="plan-name">Starter (Free)</div>
+                <div class="plan-price mono">$0 <span>/월</span></div>
+                <p class="plan-tagline">개인 개발자용 핵심 AI 에이전트 · 인포스틸러 방어</p>
+                <ul class="plan-features">
+                  <li>월 검사 10,000회 (60 RPM)</li>
+                  <li>1좌석 · 1에이전트 · API 키 2개</li>
+                  <li>17종 인포스틸러 &amp; 정적 스킬 스캔</li>
+                  <li>테넌트 감사 로그 7일 보관</li>
+                </ul>
+              </div>
+              <button class="btn-pill btn-pill--ghost" style="width:100%" type="button" onclick="openDownloadModal('windows')">무료로 시작하기</button>
+            </article>
+
+            <!-- Pro -->
+            <article class="plan-card plan-card--featured">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <div class="plan-name">Pro</div>
+                  <span class="mini-tag mini-tag--blue">추천</span>
+                </div>
+                <div class="plan-price mono">$19 <span>/월</span></div>
+                <p class="plan-tagline">파워 유저용 허니팟 동적 기폭 · 자동 격리 · 웹훅 알림</p>
+                <ul class="plan-features">
+                  <li>월 검사 250,000회 (300 RPM)</li>
+                  <li>에이전트 5대 · API 키 10개 · 웹훅 2개</li>
+                  <li>허니팟 기폭 · 무충돌 OS 자동 격리</li>
+                  <li>오프라인 Ed25519 라이선스 · 감사 30일</li>
+                </ul>
+              </div>
+              <button class="btn-pill" style="width:100%" type="button" onclick="openDownloadModal('saas')">Pro 시작하기</button>
+            </article>
+
+            <!-- Team -->
+            <article class="plan-card">
+              <div>
+                <div class="plan-name">Team</div>
+                <div class="plan-price mono">$49 <span>/좌석·월</span></div>
+                <p class="plan-tagline">스타트업 · 보안팀용 RBAC · 플리트 정책 배포 · 감사 익스포트</p>
+                <ul class="plan-features">
+                  <li>월 검사 2,000,000회 (1,200 RPM)</li>
+                  <li>최대 25좌석 · 에이전트 50대 · 웹훅 10개</li>
+                  <li>역할 기반 접근 제어(RBAC) &amp; 팀 초대</li>
+                  <li>실시간 플리트 정책 동기화 · 감사 90일</li>
+                </ul>
+              </div>
+              <button class="btn-pill btn-pill--ghost" style="width:100%" type="button" onclick="openDownloadModal('saas')">Team 도입하기</button>
+            </article>
+
+            <!-- Enterprise -->
+            <article class="plan-card">
+              <div>
+                <div class="plan-name">Enterprise</div>
+                <div class="plan-price mono">$199 <span>/좌석·월</span></div>
+                <p class="plan-tagline">대기업 SOC용 SSO/OIDC · SIEM · 4-Eyes · 컴플라이언스</p>
+                <ul class="plan-features">
+                  <li>월 검사 100,000,000회 (10,000 RPM)</li>
+                  <li>최대 10,000좌석 · 에이전트 10,000대</li>
+                  <li>OIDC/JWKS · 4-Eyes 승인 · WAL SIEM</li>
+                  <li>5대 컴플라이언스 증적 · 감사 365일</li>
+                </ul>
+              </div>
+              <button class="btn-pill btn-pill--ghost" style="width:100%" type="button" onclick="openDownloadModal('enterprise')">Enterprise 안내</button>
+            </article>
+          </div>
+
+          <!-- Honest Engineering Boundary Disclosure (Zero Hype, Full Transparency) -->
+          <div class="boundary-bar">
+            <div class="boundary-col">
+              <h4>현시점 실측 완료 범위 (Verified · TRL 7~8)</h4>
+              <p>
+                Windows 11 기준 <span class="mono">1,640/1,640 PASS</span>, 6개 트랙 독립 적대적 감사 <span class="mono">VERIFIED_CLEAN</span>,
+                프로즌 단일 실행 파일(<span class="mono">Seize.exe</span>, PyTorch 미의존), Win32 AppContainer·Job Object,
+                4-Zone 모의 운영망(EDR·NGFW·SIEM/SOAR) 10/10 유출 0B, 단일 노드 멀티테넌트 SaaS 완결.
+              </p>
+            </div>
+            <div class="boundary-col">
+              <h4>상용 GA 전 외부 인프라 검증 항목 (투명 고지)</h4>
+              <p>
+                다중 워커 수평 확장(PostgreSQL/Redis 실클러스터), 타 OS(macOS Keychain·Linux systemd/bwrap)·Docker 실데몬 CI 검증,
+                EV Authenticode 상용 코드 서명, 외부 제3자 블라인드 침투 테스트 및 프로덕션 SMTP·Stripe Price ID 실연동은 GA 트랙에서 순차 결합됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 8: BOTTOM SKY-LIT CTA BANNER
+       ====================================================================== -->
+  <section class="band">
+    <div class="outer-wrap">
+      <div class="rail">
+        <div class="cta-banner">
+          <img class="cta-banner-img" src="assets/hero-sky.jpg" alt="" aria-hidden="true" />
+          <div class="cta-banner-inner">
+            <h2 class="section-h2">이제 AI에게 안심하고<br />일을 맡기세요.</h2>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+              <button class="btn-pill" type="button" onclick="openDownloadModal('windows')">
+                <span>Windows용 Seize 시작하기</span>
+              </button>
+              <button class="btn-pill btn-pill--ghost" type="button" onclick="copyQuickCmd('pip install -e . && seize up --open')">
+                <span class="mono" style="font-size:12.5px">seize up --open</span>
+                <span style="font-size:12px;color:var(--muted)">복사</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 9: MINIMAL 5-COLUMN WHITE FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="outer-wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h5>제품</h5>
+          <ul>
+            <li><a href="#profiles" onclick="setProfileTab('personal')">Personal Studio</a></li>
+            <li><a href="#profiles" onclick="setProfileTab('enterprise')">Enterprise SOC</a></li>
+            <li><a href="#profiles" onclick="setProfileTab('saas')">Seize Cloud SaaS</a></li>
+            <li><a href="#vault">Seize Vault</a></li>
+            <li><a href="#active-defense">Sidecar Browser Shield</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>핵심 방어 계층</h5>
+          <ul>
+            <li><a href="#capabilities">10초 3줄 요약 승인</a></li>
+            <li><a href="#capabilities">17종 인포스틸러 쉴드</a></li>
+            <li><a href="#capabilities">공급망 면역 &amp; 허니팟</a></li>
+            <li><a href="#active-defense">Aegis 능동 방어 (APS)</a></li>
+            <li><a href="#privacy">5-불변식 가상 패치</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>개발자</h5>
+          <ul>
+            <li><button type="button" onclick="openDownloadModal('cli')">CLI 빠른 시작</button></li>
+            <li><button type="button" onclick="openDownloadModal('windows')">Windows 실행 파일</button></li>
+            <li><a href="#active-defense">Aegis MCP Commander</a></li>
+            <li><button type="button" onclick="openAuditModal()">성능 벤치마크</button></li>
+            <li><button type="button" onclick="openDownloadModal('cli')">100% 원복 가이드</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>컴플라이언스</h5>
+          <ul>
+            <li><a href="#privacy">ISMS-P · ISO 27001</a></li>
+            <li><a href="#privacy">SOC 2 · RFC 6962 Merkle</a></li>
+            <li><a href="#privacy">OWASP Agentic Top 10</a></li>
+            <li><a href="#privacy">EU AI Act 증적</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>리소스</h5>
+          <ul>
+            <li><button type="button" onclick="openAuditModal()">Rev 3 보안 성숙도 보고서</button></li>
+            <li><a href="#pricing">요금제 안내</a></li>
+            <li><a href="https://github.com/junseong2im/seize-web" target="_blank" rel="noopener noreferrer">GitHub (Website)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="18" height="18" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 2.5L23.5 6.4V13.8C23.5 19.6 19.5 24.1 14 26C8.5 24.1 4.5 19.6 4.5 13.8V6.4L14 2.5Z" stroke="#08182C" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="14" cy="13.8" r="3" stroke="#049BFF" stroke-width="1.8"/>
+          </svg>
+          <span>© 2026 Seize · Powered by Aegis Active Defense AI Security Platform.</span>
+        </div>
+        <div class="mono" style="font-size:12px">v0.1.0 · TRL 7~8 · Local-First</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: DOWNLOAD & QUICKSTART GUIDE
+       ====================================================================== -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="dlModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:560;letter-spacing:-0.025em;color:var(--ink)">Seize 빠른 시작 &amp; 설치</h3>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">클린 환경 설치 25.26초 · PyTorch 미의존 · 언제든 100% 원복 가능</p>
+        </div>
+        <button class="modal-close" type="button" onclick="closeModal('downloadModal')" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="bench-tabs" style="margin-bottom:16px">
+        <button class="bench-tab is-active" type="button" data-dl="windows" onclick="setDownloadTab('windows')">Windows 단독 (.exe)</button>
+        <button class="bench-tab" type="button" data-dl="cli" onclick="setDownloadTab('cli')">Python CLI</button>
+        <button class="bench-tab" type="button" data-dl="enterprise" onclick="setDownloadTab('enterprise')">Enterprise SOC</button>
+        <button class="bench-tab" type="button" data-dl="saas" onclick="setDownloadTab('saas')">Cloud SaaS</button>
+      </div>
+
+      <div id="downloadModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: REV 3 SECURITY MATURITY & AUDIT SUMMARY
+       ====================================================================== -->
+  <div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 id="auditModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:560;letter-spacing:-0.025em;color:var(--ink)">AegisGate v0.1.0 보안 성숙도 요약 (Rev 3)</h3>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">75 모듈 · 97,019 LOC · 59 테스트 스위트 · 1,640/1,640 PASS</p>
+        </div>
+        <button class="modal-close" type="button" onclick="closeModal('auditModal')" aria-label="닫기">✕</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px">
+        <div style="background:var(--neutral-50);border:1px solid var(--gridline);padding:14px">
+          <div style="font-size:11.5px;color:var(--muted)">자동화 회귀 · 적대적 테스트</div>
+          <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">1,640 / 1,640</div>
+        </div>
+        <div style="background:var(--neutral-50);border:1px solid var(--gridline);padding:14px">
+          <div style="font-size:11.5px;color:var(--muted)">인라인 탐지 P50 · P95</div>
+          <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">2.64ms · 4.11ms</div>
+        </div>
+        <div style="background:var(--neutral-50);border:1px solid var(--gridline);padding:14px">
+          <div style="font-size:11.5px;color:var(--muted)">250KB 적대적 스킬 스캔</div>
+          <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">17.62ms (31×)</div>
+        </div>
+        <div style="background:var(--neutral-50);border:1px solid var(--gridline);padding:14px">
+          <div style="font-size:11.5px;color:var(--muted)">4-Zone 모의 운영망 실증</div>
+          <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">10/10 · 유출 0B</div>
+        </div>
+      </div>
+
+      <div style="font-size:13.5px;line-height:1.65;color:var(--foreground)">
+        <p style="margin:0 0 10px"><strong>12대 핵심 보안 계층:</strong> 코어 구조 파서(Fail-Closed) · 온디바이스 인포스틸러 쉴드(17/17) · 공급망 면역 및 허니팟 · 무충돌 OS 자동 격리(AppContainer/Job Object) · 양방향 Forward 프록시(CONNECT/CA) · Secretless Vault · Ed25519 Fleet &amp; OIDC RBAC &amp; 4-Eyes · SQLite WAL SIEM &amp; RFC 6962 Merkle · 능동 APS(LinUCB) · 5-불변식 가상 패치 · 2-Tier DDoS EMP · 멀티테넌트 Cloud SaaS.</p>
+        <p style="margin:0;color:var(--muted);font-size:12.5px"><strong>명시적 경계선(가설 / 검증 필요):</strong> 단일 노드/Windows 11 기준 실측을 완료했으며, 다중 워커 PostgreSQL/Redis 클러스터, macOS·Linux·Docker 실호스트 CI 검증, EV Authenticode 코드 서명 및 외부 제3자 침투 테스트는 상용 GA 전 별도 트랙으로 관리합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
