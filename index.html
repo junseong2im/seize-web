@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261229-3" />
+  <link rel="stylesheet" href="styles.css?v=20261229-4" />
 </head>
 <body>
   <!-- Continuous Antigravity Diagonal Ice-Sky Wash + Halftone Dot Waves -->
@@ -48,7 +48,7 @@
           <span>성숙도 보고서</span>
           <span aria-hidden="true">↗</span>
         </button>
-        <button class="pill pill--solid pill--sm" type="button" onclick="openDownloadModal('windows')">
+        <button class="pill pill--solid pill--sm" type="button" onclick="openDownloadModal('desktop')">
           <span>다운로드</span>
           <span aria-hidden="true">↓</span>
         </button>
@@ -66,7 +66,7 @@
     <a href="#profiles" onclick="closeMobileMenu()">운영 프로필</a>
     <a href="#pricing" onclick="closeMobileMenu()">무료 체험</a>
     <a href="#top" onclick="closeMobileMenu(); openAuditModal(); return false;">성숙도 보고서 (Rev 3)</a>
-    <button class="pill pill--solid" style="margin-top:6px;width:100%" type="button" onclick="closeMobileMenu(); openDownloadModal('windows')">Windows용 Seize 다운로드 ↓</button>
+    <button class="pill pill--solid" style="margin-top:6px;width:100%" type="button" onclick="closeMobileMenu(); openDownloadModal('desktop')">Seize 데스크탑 다운로드 ↓</button>
   </div>
 
   <!-- ======================================================================
@@ -87,24 +87,31 @@
       </h1>
 
       <div class="hero-cta-row">
-        <button class="pill pill--solid" type="button" onclick="openDownloadModal('windows')">
-          <span>Windows 다운로드</span>
+        <button class="pill pill--solid" type="button" onclick="handleDesktopDownload('win_x64')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.8 4.4V11.6H3V5.5ZM11.9 4.2L21 3V11.6H11.9V4.2ZM3 12.6H10.8V19.7L3 18.6V12.6ZM11.9 12.6H21V21L11.9 19.8V12.6Z"/></svg>
+          <span>Windows 64-bit</span>
           <span aria-hidden="true">↓</span>
         </button>
-        <button class="pill pill--inline-link" type="button" onclick="openDownloadModal('cli')">
-          <span>CLI · Cloud 시작하기</span>
-          <span aria-hidden="true">↗</span>
+        <button class="pill pill--outline" type="button" onclick="handleDesktopDownload('win_x86')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.8 4.4V11.6H3V5.5ZM11.9 4.2L21 3V11.6H11.9V4.2ZM3 12.6H10.8V19.7L3 18.6V12.6ZM11.9 12.6H21V21L11.9 19.8V12.6Z"/></svg>
+          <span>Windows 32-bit</span>
+          <span aria-hidden="true">↓</span>
+        </button>
+        <button class="pill pill--outline" type="button" onclick="openDownloadModal('desktop', 'mac')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.39 2.06-1.45 2.51-.37 6.23 1.04 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.44-.67 2.7-.67 1.26 0 1.62.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.16 1.12-2.29 1.14-2.35-.03-.01-2.14-.82-2.16-3.36zM14.32 6.69c.57-.7.96-1.66.85-2.63-.82.03-1.83.55-2.42 1.24-.53.61-.99 1.6-.87 2.54.92.07 1.86-.46 2.44-1.15z"/></svg>
+          <span>macOS</span>
+          <span aria-hidden="true">↓</span>
         </button>
       </div>
 
-      <!-- Antigravity Signature White Quick-Command Pill -->
-      <button class="hero-quick-pill" type="button" onclick="copyQuickCmd('pip install -e \".[gui]\" && seize up --no-license --open')">
+      <!-- Antigravity Signature White Quick-Launch Strip Pill -->
+      <button class="hero-quick-pill" type="button" onclick="openDownloadModal('desktop')">
         <span class="quick-pill-icons" aria-hidden="true">
           <span class="quick-pill-icon" style="background:#EFF6FF;color:#0071E3">SZ</span>
-          <span class="quick-pill-icon" style="background:#F3E8FF;color:#7C3AED">AI</span>
+          <span class="quick-pill-icon" style="background:#F3E8FF;color:#7C3AED">APP</span>
         </span>
         <span class="quick-pill-text">
-          Claude Code · Cursor · 웹 AI 사용 중이라면 <strong>25초 로컬 설치</strong>로 즉시 보호하세요
+          <strong>macOS (Apple Silicon · Intel)</strong> · <strong>Windows (64-bit · 32-bit)</strong> 데스크탑 앱 전체 버전 보기
         </span>
         <span class="quick-pill-arrow" aria-hidden="true">→</span>
       </button>
@@ -645,13 +652,17 @@
         <div class="cta-content">
           <h2 class="h2">이제 AI에게 안심하고<br />일을 맡기세요.</h2>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-            <button class="pill pill--solid" type="button" onclick="openDownloadModal('windows')">
-              <span>Windows용 Seize 다운로드</span>
+            <button class="pill pill--solid" type="button" onclick="handleDesktopDownload('win_x64')">
+              <span>Windows 64-bit 다운로드</span>
               <span aria-hidden="true">↓</span>
             </button>
-            <button class="pill pill--outline" type="button" onclick="copyQuickCmd('pip install -e . && seize up --open')">
-              <span class="mono" style="font-size:12.5px">seize up --open</span>
-              <span>복사</span>
+            <button class="pill pill--outline" type="button" onclick="handleDesktopDownload('win_x86')">
+              <span>Windows 32-bit</span>
+              <span aria-hidden="true">↓</span>
+            </button>
+            <button class="pill pill--outline" type="button" onclick="openDownloadModal('desktop', 'mac')">
+              <span>macOS (Apple Silicon · Intel)</span>
+              <span aria-hidden="true">↓</span>
             </button>
           </div>
         </div>
@@ -726,17 +737,17 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <h3 id="dlModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-0.025em;color:var(--ink)">Seize 빠른 시작 &amp; 설치</h3>
-          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">클린 환경 설치 25.26초 · PyTorch 미의존 · 언제든 100% 원복 가능</p>
+          <h3 id="dlModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-0.025em;color:var(--ink)">Seize 데스크탑 앱 다운로드</h3>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">macOS · Windows (64-bit · 32-bit) · PyTorch 미의존 · 언제든 100% 원복 가능</p>
         </div>
         <button class="modal-close" type="button" onclick="closeModal('downloadModal')" aria-label="닫기">✕</button>
       </div>
 
       <div class="seg-track" style="margin-bottom:16px;flex-wrap:wrap">
-        <button class="seg-btn is-active" type="button" data-dl="windows" onclick="setDownloadTab('windows')" style="padding:6px 13px;font-size:12.5px">Windows (.exe)</button>
-        <button class="seg-btn" type="button" data-dl="cli" onclick="setDownloadTab('cli')" style="padding:6px 13px;font-size:12.5px">Python CLI</button>
-        <button class="seg-btn" type="button" data-dl="enterprise" onclick="setDownloadTab('enterprise')" style="padding:6px 13px;font-size:12.5px">Enterprise SOC</button>
-        <button class="seg-btn" type="button" data-dl="saas" onclick="setDownloadTab('saas')" style="padding:6px 13px;font-size:12.5px">Cloud SaaS</button>
+        <button class="seg-btn is-active" type="button" data-dl="desktop" onclick="setDownloadTab('desktop')" style="padding:6px 14px;font-size:12.5px">데스크탑 앱 (macOS · Windows)</button>
+        <button class="seg-btn" type="button" data-dl="cli" onclick="setDownloadTab('cli')" style="padding:6px 14px;font-size:12.5px">Python CLI</button>
+        <button class="seg-btn" type="button" data-dl="enterprise" onclick="setDownloadTab('enterprise')" style="padding:6px 14px;font-size:12.5px">Enterprise</button>
+        <button class="seg-btn" type="button" data-dl="saas" onclick="setDownloadTab('saas')" style="padding:6px 14px;font-size:12.5px">Cloud SaaS</button>
       </div>
 
       <div id="downloadModalBody"></div>
@@ -784,6 +795,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261229-3"></script>
+  <script src="app.js?v=20261229-4"></script>
 </body>
 </html>

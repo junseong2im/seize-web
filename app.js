@@ -586,7 +586,7 @@
         "SHA-256 감사 로그 · 클릭 1회 100% 원복",
       ],
       cta: "무료 체험 시작하기 ↓",
-      dlTab: "windows",
+      dlTab: "desktop",
       featured: true,
       locked: false,
     },
@@ -694,15 +694,58 @@
   setPlanFilter("all");
 
   /* ------------------------------------------------------------------------
-     8. Download & Security Audit Modals
+     8. Desktop App Download Links (Ready for Release URLs) & Modals
      ------------------------------------------------------------------------ */
-  const DOWNLOAD_TABS = {
-    windows: {
-      lead: "별도의 Python이나 터미널 설정 없이 Windows에서 Seize.exe를 바로 실행해 트레이 상주 보호를 시작할 수 있습니다.",
-      cmd: "# 1) 네이티브 데스크톱 실행\nSeize.exe\n\n# 2) 설치된 AI 도구(Claude Code · Cursor · Hermes) 자동 연결\nseize connect all\n\n# 3) 원할 때 언제든 100% 깔끔하게 원복\nSeize.exe --uninstall-isolation",
-      note: "dist/Seize.exe · 70.7MB · torch 0개 · SHA-256: bb499bc2…ed12",
-      copyVal: "Seize.exe --uninstall-isolation",
+  const DESKTOP_DOWNLOADS = {
+    mac_arm64: {
+      label: "macOS (Apple Silicon)",
+      sub: "M1 · M2 · M3 · M4 · arm64 (.dmg)",
+      filename: "Seize-0.1.0-arm64.dmg",
+      url: "", // 릴리즈 URL 연결 대기
     },
+    mac_x64: {
+      label: "macOS (Intel)",
+      sub: "Intel 프로세서 · x64 (.dmg)",
+      filename: "Seize-0.1.0-x64.dmg",
+      url: "", // 릴리즈 URL 연결 대기
+    },
+    win_x64: {
+      label: "Windows 64-bit",
+      sub: "Windows 10 / 11 권장 · x64 (.exe)",
+      filename: "Seize-Setup-0.1.0-x64.exe",
+      url: "", // 릴리즈 URL 연결 대기
+    },
+    win_x86: {
+      label: "Windows 32-bit",
+      sub: "32비트 Windows 호환 · x86 (.exe)",
+      filename: "Seize-Setup-0.1.0-x86.exe",
+      url: "", // 릴리즈 URL 연결 대기
+    },
+  };
+
+  let highlightedOs = "";
+
+  window.handleDesktopDownload = function (targetKey) {
+    const item = DESKTOP_DOWNLOADS[targetKey];
+    if (item && item.url) {
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.download = item.filename || "";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(`${item.label} 다운로드를 시작합니다.`);
+      return;
+    }
+    const osGroup = targetKey && targetKey.startsWith("mac") ? "mac" : "win";
+    openDownloadModal("desktop", osGroup);
+    if (item) {
+      showToast(`${item.label} 설치 파일 연결 대기 중입니다.`);
+    }
+  };
+
+  const DOWNLOAD_TABS = {
     cli: {
       lead: "Python 3.11+ 환경에서 25.26초 만에 설치되며 PyTorch 없이 모든 핵심·기업 보안 모듈이 활성화됩니다.",
       cmd: "# 1) 핵심 게이트웨이 + 데스크톱 GUI 설치\npip install -e \".[gui]\"\n\n# 2) 자가 진단 및 로컬 Studio 기동\nseize doctor\nseize up --no-license --open\n\n# 3) Claude Code 훅 + 네이티브 OS 샌드박스 활성화\naegis plugin install claude --sandbox",
@@ -723,13 +766,90 @@
     },
   };
 
+  function renderDesktopDownloadPanel() {
+    const macHi = highlightedOs === "mac" ? "is-highlighted" : "";
+    const winHi = highlightedOs === "win" ? "is-highlighted" : "";
+    const badgeFor = (key, primaryLabel) =>
+      DESKTOP_DOWNLOADS[key].url
+        ? `<span class="tag-pill tag-pill--ok">${escHtml(primaryLabel || "다운로드 ↓")}</span>`
+        : `<span class="tag-pill tag-pill--muted">준비중 ↓</span>`;
+
+    return `
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-soft);line-height:1.58">
+        사용 중인 운영체제와 아키텍처에 맞는 Seize 데스크탑 앱을 선택하세요. 설치 후 트레이에서 상주하며 원할 때 100% 깔끔하게 원복할 수 있습니다.
+      </p>
+      <div class="dl-os-grid">
+        <div class="dl-os-card ${macHi}">
+          <div class="dl-os-head">
+            <span class="dl-os-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.39 2.06-1.45 2.51-.37 6.23 1.04 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.44-.67 2.7-.67 1.26 0 1.62.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.16 1.12-2.29 1.14-2.35-.03-.01-2.14-.82-2.16-3.36zM14.32 6.69c.57-.7.96-1.66.85-2.63-.82.03-1.83.55-2.42 1.24-.53.61-.99 1.6-.87 2.54.92.07 1.86-.46 2.44-1.15z"/></svg>
+              <span>macOS</span>
+            </span>
+            <span class="mono" style="font-size:11px;color:var(--muted)">macOS 13+</span>
+          </div>
+          <div class="dl-arch-list">
+            <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('mac_arm64')">
+              <span class="dl-arch-meta">
+                <span class="dl-arch-name">Apple Silicon (M1~M4)</span>
+                <span class="dl-arch-sub mono">arm64 · .dmg</span>
+              </span>
+              ${badgeFor("mac_arm64", "다운로드 ↓")}
+            </button>
+            <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('mac_x64')">
+              <span class="dl-arch-meta">
+                <span class="dl-arch-name">Intel Mac</span>
+                <span class="dl-arch-sub mono">x64 · .dmg</span>
+              </span>
+              ${badgeFor("mac_x64", "다운로드 ↓")}
+            </button>
+          </div>
+        </div>
+
+        <div class="dl-os-card ${winHi}">
+          <div class="dl-os-head">
+            <span class="dl-os-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.8 4.4V11.6H3V5.5ZM11.9 4.2L21 3V11.6H11.9V4.2ZM3 12.6H10.8V19.7L3 18.6V12.6ZM11.9 12.6H21V21L11.9 19.8V12.6Z"/></svg>
+              <span>Windows</span>
+            </span>
+            <span class="mono" style="font-size:11px;color:var(--muted)">Win 10 / 11</span>
+          </div>
+          <div class="dl-arch-list">
+            <button class="dl-arch-btn dl-arch-btn--primary" type="button" onclick="handleDesktopDownload('win_x64')">
+              <span class="dl-arch-meta">
+                <span class="dl-arch-name">Windows 64-bit (권장)</span>
+                <span class="dl-arch-sub mono">x64 · .exe</span>
+              </span>
+              <span class="tag-pill" style="background:rgba(255,255,255,0.16);color:#ffffff">${DESKTOP_DOWNLOADS.win_x64.url ? "다운로드 ↓" : "연결 대기 ↓"}</span>
+            </button>
+            <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('win_x86')">
+              <span class="dl-arch-meta">
+                <span class="dl-arch-name">Windows 32-bit</span>
+                <span class="dl-arch-sub mono">x86 · .exe</span>
+              </span>
+              ${badgeFor("win_x86", "다운로드 ↓")}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="dl-wait-strip">
+        <span>현재 macOS · Windows 64-bit / 32-bit 설치 패키지 배포 파일 연결 대기 중입니다.</span>
+        <span class="mono" style="color:var(--ink);font-weight:600">Seize v0.1.0 · 무료 체험</span>
+      </div>
+    `;
+  }
+
   window.setDownloadTab = function (key) {
-    const info = DOWNLOAD_TABS[key] || DOWNLOAD_TABS.windows;
+    const resolvedKey = key === "windows" ? "desktop" : key || "desktop";
     document.querySelectorAll("#downloadModal [data-dl]").forEach((b) => {
-      b.classList.toggle("is-active", b.getAttribute("data-dl") === key);
+      b.classList.toggle("is-active", b.getAttribute("data-dl") === resolvedKey);
     });
     const body = document.getElementById("downloadModalBody");
     if (!body) return;
+    if (resolvedKey === "desktop") {
+      body.innerHTML = renderDesktopDownloadPanel();
+      return;
+    }
+    const info = DOWNLOAD_TABS[resolvedKey] || DOWNLOAD_TABS.cli;
     body.innerHTML = `
       <p style="margin:0 0 10px;font-size:14px;color:var(--ink-soft);line-height:1.58">${escHtml(info.lead)}</p>
       <pre class="code-block"><code>${escHtml(info.cmd)}</code></pre>
@@ -740,8 +860,9 @@
     `;
   };
 
-  window.openDownloadModal = function (tab) {
-    setDownloadTab(tab || "windows");
+  window.openDownloadModal = function (tab, focusOs) {
+    highlightedOs = focusOs || "";
+    setDownloadTab(tab || "desktop");
     document.getElementById("downloadModal")?.classList.add("open");
   };
 

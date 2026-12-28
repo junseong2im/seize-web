@@ -1855,7 +1855,7 @@ img, svg { display: block; }
   position: relative;
   z-index: 121;
   width: 100%;
-  max-width: 650px;
+  max-width: 720px;
   max-height: 88vh;
   overflow-y: auto;
   background: #ffffff;
@@ -1865,6 +1865,123 @@ img, svg { display: block; }
   border: 1px solid rgba(11, 14, 20, 0.1);
   padding: 28px;
   animation: fadeSlideUp 180ms ease;
+}
+
+/* Antigravity × Claude Desktop OS Download Cards */
+.dl-os-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+@media (min-width: 600px) {
+  .dl-os-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dl-os-card {
+  border-radius: 18px;
+  background: #f6f8fc;
+  border: 1px solid rgba(11, 14, 20, 0.09);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dl-os-card.is-highlighted {
+  background: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 12px 30px -12px rgba(11, 24, 52, 0.14);
+}
+
+.dl-os-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dl-os-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dl-arch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dl-arch-btn {
+  width: 100%;
+  border-radius: 13px;
+  border: 1px solid rgba(11, 14, 20, 0.12);
+  background: #ffffff;
+  color: var(--ink);
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.dl-arch-btn:hover {
+  border-color: var(--ink);
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.dl-arch-btn--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.dl-arch-btn--primary:hover {
+  background: #1f2533;
+  border-color: #1f2533;
+}
+
+.dl-arch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dl-arch-name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.dl-arch-sub {
+  font-size: 11px;
+  opacity: 0.68;
+}
+
+.dl-wait-strip {
+  margin-top: 14px;
+  border-radius: 12px;
+  background: #f3f6fb;
+  border: 1px solid rgba(11, 14, 20, 0.08);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .modal-head {
