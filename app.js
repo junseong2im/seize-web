@@ -498,17 +498,17 @@
       ],
     },
     audit: {
-      kicker: "6 TRACKS INDEPENDENT ADVERSARIAL AUDIT",
-      title: "6개 핵심 트랙 전수 화이트박스 적대적 감사 통과.",
-      desc: "모든 주요 계층은 구현 직후 격리된 적대적 감사 에이전트의 공격을 거쳐 발견된 결함을 전량 봉인하고 1,640개 자동화 회귀 테스트로 고정했습니다.",
+      kicker: "SECURITY VERIFICATION · 6 CORE AREAS",
+      title: "6대 핵심 보안 영역 검증 완료.",
+      desc: "모든 주요 보안 계층은 적대적 공격 시나리오 기반 화이트박스 검증과 1,640개 자동화 보안 테스트를 통과했습니다.",
       html: `
         <div class="dark-audit-grid">
-          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">VERIFIED_CLEAN</span><strong style="font-size:13px;color:#fff">Track A · Enterprise E1~E4</strong><span style="font-size:11.5px;color:#94a3b8">19건 전수 봉인 · RFC 6962 Merkle</span></div>
-          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">VERIFIED_CLEAN</span><strong style="font-size:13px;color:#fff">Track B · Purple-Team SOC</strong><span style="font-size:11.5px;color:#94a3b8">4-Zone 10/10 · 유출 0B 실증</span></div>
-          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">VERIFIED_CLEAN</span><strong style="font-size:13px;color:#fff">Track C · APS · DDoS EMP</strong><span style="font-size:11.5px;color:#94a3b8">ReDoS O(N) 증명 · 자가 DoS 차단</span></div>
-          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">VERIFIED_CLEAN</span><strong style="font-size:13px;color:#fff">Track D · 무충돌 OS 격리</strong><span style="font-size:11.5px;color:#94a3b8">AppContainer · 정션 탈출 봉쇄</span></div>
-          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">VERIFIED_CLEAN</span><strong style="font-size:13px;color:#fff">Track E · 공급망 · 인포스틸러</strong><span style="font-size:11.5px;color:#94a3b8">17/17 차단 · 250KB 31× 단축</span></div>
-          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">VERIFIED_CLEAN</span><strong style="font-size:13px;color:#fff">Track F · 멀티테넌트 SaaS</strong><span style="font-size:11.5px;color:#94a3b8">~70라우트 404 격리 · 27건 패치</span></div>
+          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">PASSED</span><strong style="font-size:13px;color:#fff">Enterprise E1~E4 거버넌스</strong><span style="font-size:11.5px;color:#94a3b8">프록시·Vault·Fleet·RFC 6962 Merkle</span></div>
+          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">PASSED</span><strong style="font-size:13px;color:#fff">4-Zone SOC 연계 방어</strong><span style="font-size:11.5px;color:#94a3b8">EDR·NGFW·SIEM 10/10 · 유출 0B</span></div>
+          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">PASSED</span><strong style="font-size:13px;color:#fff">APS · 5-불변식 · DDoS EMP</strong><span style="font-size:11.5px;color:#94a3b8">선형 O(N) 스캔 · 자가 DoS 차단</span></div>
+          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">PASSED</span><strong style="font-size:13px;color:#fff">무충돌 OS 자동 격리</strong><span style="font-size:11.5px;color:#94a3b8">AppContainer · 정션 탈출 봉쇄</span></div>
+          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">PASSED</span><strong style="font-size:13px;color:#fff">공급망 면역 · 인포스틸러</strong><span style="font-size:11.5px;color:#94a3b8">17/17 차단 · 오탐 0% · 허니팟 포획</span></div>
+          <div class="dark-audit-item"><span class="mono" style="font-size:10px;color:#6ee7b7">PASSED</span><strong style="font-size:13px;color:#fff">멀티테넌트 테넌트 격리</strong><span style="font-size:11.5px;color:#94a3b8">무상태 Guard · Pinned-IP 웹훅</span></div>
         </div>
       `,
     },

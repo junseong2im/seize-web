@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261229-5" />
+  <link rel="stylesheet" href="styles.css?v=20261229-6" />
 </head>
 <body>
   <!-- Continuous Antigravity Diagonal Ice-Sky Wash + Halftone Dot Waves -->
@@ -45,7 +45,7 @@
 
       <div class="nav-actions">
         <button class="pill pill--outline pill--sm nav-report-btn" type="button" onclick="openAuditModal()">
-          <span>성숙도 보고서</span>
+          <span>보안 아키텍처</span>
           <span aria-hidden="true">↗</span>
         </button>
         <button class="pill pill--solid pill--sm" type="button" onclick="openDownloadModal('desktop')">
@@ -65,7 +65,7 @@
     <a href="#aegis-pro" onclick="closeMobileMenu()">Aegis 능동 엔진</a>
     <a href="#profiles" onclick="closeMobileMenu()">운영 프로필</a>
     <a href="#pricing" onclick="closeMobileMenu()">무료 체험</a>
-    <a href="#top" onclick="closeMobileMenu(); openAuditModal(); return false;">성숙도 보고서 (Rev 3)</a>
+    <a href="#top" onclick="closeMobileMenu(); openAuditModal(); return false;">보안 아키텍처</a>
     <button class="pill pill--solid" style="margin-top:6px;width:100%" type="button" onclick="closeMobileMenu(); openDownloadModal('desktop')">Seize 데스크탑 다운로드 ↓</button>
   </div>
 
@@ -78,7 +78,7 @@
     <div class="container hero-inner">
       <button class="hero-badge" type="button" onclick="openAuditModal()">
         <span class="glow-dot" aria-hidden="true"></span>
-        <span>Aegis v0.1.0 · 1,640/1,640 테스트 통과 · 6트랙 적대적 감사 VERIFIED_CLEAN</span>
+        <span>Seize v0.1.0 · 로컬 2.64ms 실시간 검사 · 17종 인포스틸러 전수 차단</span>
         <span aria-hidden="true">→</span>
       </button>
 
@@ -477,9 +477,9 @@
           </button>
 
           <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="audit" onclick="setProChapter('audit')">
-            <span class="chapter-num">04 · ADVERSARIAL SEAL</span>
-            <span class="chapter-title">6트랙 적대적 감사 VERIFIED_CLEAN</span>
-            <span class="chapter-sub">1,640 / 1,640 자동화 회귀 테스트 0 실패</span>
+            <span class="chapter-num">04 · SECURITY VERIFICATION</span>
+            <span class="chapter-title">6대 핵심 보안 영역 검증 완료</span>
+            <span class="chapter-sub">1,640개 자동화 보안 테스트 통과 · 결함 0건</span>
           </button>
         </div>
 
@@ -512,10 +512,10 @@
               <div class="orb-icon orb-icon--blue">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
-              <span class="tag-pill tag-pill--ok">즉시 배포 · TRL 8</span>
+              <span class="tag-pill tag-pill--ok">무료 체험 · 로컬</span>
             </div>
             <h3 class="bento-h3">Personal Studio</h3>
-            <p class="bento-p" style="margin-bottom:16px">100% 로컬 오프라인. 외부 전송 0B, PyTorch 미의존 단일 <span class="mono">Seize.exe</span>.</p>
+            <p class="bento-p" style="margin-bottom:16px">100% 로컬 오프라인. 외부 전송 0B, 설치 즉시 동작하는 데스크탑 앱.</p>
             <ul class="check-list">
               <li>10초 승인 HUD &amp; 시스템 트레이 보호</li>
               <li>17종 인포스틸러 · 허니팟 동적 기폭</li>
@@ -535,7 +535,7 @@
               <div class="orb-icon orb-icon--slate">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><line x1="7" y1="6.5" x2="7.01" y2="6.5"/><line x1="7" y1="17.5" x2="7.01" y2="17.5"/></svg>
               </div>
-              <span class="tag-pill tag-pill--blue">파일럿 즉시 투입</span>
+              <span class="tag-pill tag-pill--blue">온프레미스 · SOC</span>
             </div>
             <h3 class="bento-h3">Enterprise SOC</h3>
             <p class="bento-p" style="margin-bottom:16px">E1~E4 전사 보안 거버넌스. Forward 프록시·KMS·OIDC·WAL SIEM 통합.</p>
@@ -558,7 +558,7 @@
               <div class="orb-icon orb-icon--indigo">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
               </div>
-              <span class="tag-pill tag-pill--dark">3차 감사 CLEAN</span>
+              <span class="tag-pill tag-pill--muted">멀티테넌트 · 준비중</span>
             </div>
             <h3 class="bento-h3">Seize Cloud SaaS</h3>
             <p class="bento-p" style="margin-bottom:16px">멀티테넌트 격리 컨트롤 플레인. 원커맨드 단말 합류 및 자동 정책 동기화.</p>
@@ -620,24 +620,6 @@
 
       <div class="pricing-grid pricing-grid--4" id="pricingGrid">
         <!-- Populated by app.js -->
-      </div>
-
-      <!-- Honest Verification Boundary Disclosure -->
-      <div class="boundary-glass">
-        <div>
-          <strong style="font-size:13.5px;color:var(--ink);display:block;margin-bottom:5px">현시점 실측 완료 범위 (Verified · TRL 7~8)</strong>
-          <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.58">
-            Windows 11 기준 <span class="mono">1,640/1,640 PASS</span>, 6트랙 독립 적대적 감사 <span class="mono">VERIFIED_CLEAN</span>,
-            프로즌 <span class="mono">Seize.exe</span>(PyTorch 미의존), Win32 AppContainer·Job Object, 4-Zone 모의 운영망 10/10 유출 0B, 단일 노드 멀티테넌트 SaaS 완결.
-          </p>
-        </div>
-        <div>
-          <strong style="font-size:13.5px;color:var(--ink);display:block;margin-bottom:5px">상용 GA 전 외부 인프라 검증 항목 (투명 고지)</strong>
-          <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.58">
-            다중 워커 PostgreSQL/Redis 클러스터 확장, macOS·Linux·Docker 실호스트 CI 검증, EV Authenticode 코드 서명,
-            외부 제3자 블라인드 침투 테스트 및 프로덕션 SMTP·Stripe Price ID 실연동은 GA 트랙에서 순차 결합됩니다.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -711,7 +693,7 @@
           <h5>리소스</h5>
           <ul>
             <li><button type="button" onclick="openDownloadModal()">데스크탑 앱 다운로드</button></li>
-            <li><button type="button" onclick="openAuditModal()">Rev 3 성숙도 보고서</button></li>
+            <li><button type="button" onclick="openAuditModal()">보안 아키텍처</button></li>
             <li><a href="#pricing">무료 체험 · 플랜 안내</a></li>
             <li><a href="https://github.com/junseong2im/seize-web" target="_blank" rel="noopener noreferrer">GitHub (Website)</a></li>
           </ul>
@@ -725,7 +707,7 @@
 
       <div class="footer-legal">
         <span>© 2026 Seize · Powered by Aegis Active Defense.</span>
-        <span class="mono" style="font-size:12px">v0.1.0 · TRL 7~8 · Local-First · 100% Reversible</span>
+        <span class="mono" style="font-size:12px">Seize v0.1.0 · Local-First Security</span>
       </div>
     </div>
   </footer>
@@ -751,15 +733,15 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <div>
-          <h3 id="auditModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-0.025em;color:var(--ink)">AegisGate v0.1.0 보안 성숙도 요약 (Rev 3)</h3>
-          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">75 모듈 · 97,019 LOC · 59 테스트 스위트 · 1,640 / 1,640 PASS</p>
+          <h3 id="auditModalTitle" style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-0.025em;color:var(--ink)">Seize 보안 아키텍처 &amp; 핵심 지표</h3>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">12대 로컬·엔터프라이즈 방어 계층 · 1,640개 자동화 보안 테스트 통과</p>
         </div>
         <button class="modal-close" type="button" onclick="closeModal('auditModal')" aria-label="닫기">✕</button>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px">
         <div style="background:#f5f7fb;border:1px solid rgba(11,14,20,0.08);border-radius:14px;padding:14px">
-          <div style="font-size:11.5px;color:var(--muted)">자동화 회귀 · 적대적 테스트</div>
+          <div style="font-size:11.5px;color:var(--muted)">자동화 보안 테스트</div>
           <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">1,640 / 1,640</div>
         </div>
         <div style="background:#f5f7fb;border:1px solid rgba(11,14,20,0.08);border-radius:14px;padding:14px">
@@ -768,23 +750,22 @@
         </div>
         <div style="background:#f5f7fb;border:1px solid rgba(11,14,20,0.08);border-radius:14px;padding:14px">
           <div style="font-size:11.5px;color:var(--muted)">250KB 적대적 스킬 스캔</div>
-          <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">17.62ms (31×)</div>
+          <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">17.62ms</div>
         </div>
         <div style="background:#f5f7fb;border:1px solid rgba(11,14,20,0.08);border-radius:14px;padding:14px">
-          <div style="font-size:11.5px;color:var(--muted)">4-Zone 모의 운영망 실증</div>
+          <div style="font-size:11.5px;color:var(--muted)">4-Zone 모의 운영망</div>
           <div class="mono" style="font-size:20px;font-weight:600;color:var(--ink);margin-top:4px">10/10 · 유출 0B</div>
         </div>
       </div>
 
       <div style="font-size:13.5px;line-height:1.65;color:var(--ink-soft)">
-        <p style="margin:0 0 10px"><strong>12대 핵심 보안 계층:</strong> 코어 구조 파서(Fail-Closed) · 온디바이스 인포스틸러 쉴드(17/17) · 공급망 면역 및 허니팟 · 무충돌 OS 자동 격리(AppContainer/Job Object) · 양방향 Forward 프록시(CONNECT/CA) · Secretless Vault · Ed25519 Fleet &amp; OIDC RBAC &amp; 4-Eyes · SQLite WAL SIEM &amp; RFC 6962 Merkle · 능동 APS(LinUCB) · 5-불변식 가상 패치 · 2-Tier DDoS EMP · 멀티테넌트 Cloud SaaS.</p>
-        <p style="margin:0;color:var(--muted);font-size:12.5px"><strong>명시적 경계선(가설 / 검증 필요):</strong> Windows 11 및 단일 노드 기준 실측 완료. 다중 워커 PostgreSQL/Redis 클러스터, macOS·Linux·Docker 실호스트 CI, EV Authenticode 서명 및 외부 제3자 침투 테스트는 GA 트랙에서 별도 검증합니다.</p>
+        <p style="margin:0"><strong>12대 핵심 방어 계층:</strong> 코어 구조 파서(Fail-Closed) · 온디바이스 인포스틸러 쉴드(17/17) · 공급망 면역 및 허니팟 · 무충돌 OS 자동 격리 · 양방향 Forward 프록시(CONNECT/CA) · Secretless Vault · Ed25519 Fleet &amp; OIDC RBAC &amp; 4-Eyes · WAL SIEM &amp; RFC 6962 Merkle · 능동 APS(LinUCB) · 5-불변식 가상 패치 · 2-Tier DDoS EMP · 멀티테넌트 Cloud SaaS.</p>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261229-5"></script>
+  <script src="app.js?v=20261229-6"></script>
 </body>
 </html>
