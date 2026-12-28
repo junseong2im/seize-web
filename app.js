@@ -572,51 +572,83 @@
   const PLANS = [
     {
       id: "free",
-      group: "individual",
-      name: "Starter (Free)",
+      group: "open",
+      name: "Starter · 무료 체험",
+      badge: "무료 체험 오픈",
+      badgeClass: "tag-pill--ok",
       price: "$0",
-      unit: "/월",
-      tagline: "개인 개발자용 핵심 AI 에이전트 · 인포스틸러 방어",
-      features: ["월 검사 10,000회 (60 RPM)", "1좌석 · 1에이전트 · API 키 2개", "17종 인포스틸러 & 정적 스킬 스캔", "테넌트 감사 로그 7일 보관"],
-      cta: "무료로 시작하기",
+      unit: "/ 카드 등록 없음",
+      tagline: "개인 개발자용 핵심 AI 에이전트 · 17종 인포스틸러 방어 즉시 체험",
+      features: [
+        "Personal Studio 로컬 실행 (외부 전송 0B)",
+        "Cloud 월 검사 10,000회 (60 RPM) · 1에이전트",
+        "10초 3줄 요약 승인 & 정적 스킬 스캔",
+        "SHA-256 감사 로그 · 클릭 1회 100% 원복",
+      ],
+      cta: "무료 체험 시작하기 ↓",
       dlTab: "windows",
-      featured: false,
+      featured: true,
+      locked: false,
     },
     {
       id: "pro",
-      group: "individual",
+      group: "soon",
       name: "Pro",
+      badge: "결제 준비 중",
+      badgeClass: "tag-pill--muted",
       price: "$19",
-      unit: "/월",
+      unit: "/월 (예정)",
       tagline: "파워 유저용 허니팟 동적 기폭 · 자동 격리 · 웹훅 알림",
-      features: ["월 검사 250,000회 (300 RPM)", "에이전트 5대 · API 키 10개 · 웹훅 2개", "허니팟 기폭 · 무충돌 OS 자동 격리", "오프라인 Ed25519 라이선스 · 감사 30일"],
-      cta: "Pro 시작하기",
+      features: [
+        "월 검사 250,000회 (300 RPM)",
+        "에이전트 5대 · API 키 10개 · 웹훅 2개",
+        "허니팟 기폭 · 무충돌 OS 자동 격리",
+        "오프라인 Ed25519 라이선스 · 감사 30일",
+      ],
+      cta: "결제 오픈 예정",
       dlTab: "saas",
-      featured: true,
+      featured: false,
+      locked: true,
     },
     {
       id: "team",
-      group: "org",
+      group: "soon",
       name: "Team",
+      badge: "결제 준비 중",
+      badgeClass: "tag-pill--muted",
       price: "$49",
-      unit: "/좌석·월",
+      unit: "/좌석·월 (예정)",
       tagline: "스타트업 · 보안팀용 RBAC · 플리트 정책 배포 · 감사 익스포트",
-      features: ["월 검사 2,000,000회 (1,200 RPM)", "최대 25좌석 · 에이전트 50대 · 웹훅 10개", "역할 기반 접근 제어(RBAC) & 팀 초대", "실시간 플리트 정책 동기화 · 감사 90일"],
-      cta: "Team 도입하기",
+      features: [
+        "월 검사 2,000,000회 (1,200 RPM)",
+        "최대 25좌석 · 에이전트 50대 · 웹훅 10개",
+        "역할 기반 접근 제어(RBAC) & 팀 초대",
+        "실시간 플리트 정책 동기화 · 감사 90일",
+      ],
+      cta: "결제 오픈 예정",
       dlTab: "saas",
       featured: false,
+      locked: true,
     },
     {
       id: "enterprise",
-      group: "org",
+      group: "soon",
       name: "Enterprise",
+      badge: "결제 준비 중",
+      badgeClass: "tag-pill--muted",
       price: "$199",
-      unit: "/좌석·월",
+      unit: "/좌석·월 (예정)",
       tagline: "대기업 SOC용 SSO/OIDC · SIEM · 4-Eyes · 컴플라이언스",
-      features: ["월 검사 100,000,000회 (10,000 RPM)", "최대 10,000좌석 · 에이전트 10,000대", "OIDC/JWKS · 4-Eyes 승인 · WAL SIEM", "5대 컴플라이언스 증적 · 감사 365일"],
-      cta: "Enterprise 안내",
+      features: [
+        "월 검사 100,000,000회 (10,000 RPM)",
+        "최대 10,000좌석 · 에이전트 10,000대",
+        "OIDC/JWKS · 4-Eyes 승인 · WAL SIEM",
+        "5대 컴플라이언스 증적 · 감사 365일",
+      ],
+      cta: "결제 오픈 예정",
       dlTab: "enterprise",
       featured: false,
+      locked: true,
     },
   ];
 
@@ -630,16 +662,21 @@
     if (!grid) return;
     const list = filter === "all" ? PLANS : PLANS.filter((p) => p.group === filter);
     grid.classList.toggle("pricing-grid--4", list.length >= 4);
-    grid.style.maxWidth = list.length <= 2 ? "780px" : "";
-    grid.style.marginInline = list.length <= 2 ? "auto" : "";
+    grid.style.maxWidth = list.length === 1 ? "460px" : list.length <= 3 ? "980px" : "";
+    grid.style.marginInline = list.length < 4 ? "auto" : "";
+    grid.style.gridTemplateColumns = list.length === 1 ? "1fr" : "";
     grid.innerHTML = list
-      .map(
-        (p) => `
-      <article class="glass-plan ${p.featured ? "glass-plan--featured" : ""}">
+      .map((p) => {
+        const cardCls = p.featured ? "glass-plan--featured" : p.locked ? "glass-plan--locked" : "";
+        const btnHtml = p.locked
+          ? `<button class="pill pill--disabled" style="width:100%" type="button" disabled aria-disabled="true">${escHtml(p.cta)}</button>`
+          : `<button class="pill pill--solid" style="width:100%" type="button" onclick="openDownloadModal('${escHtml(p.dlTab)}')">${escHtml(p.cta)}</button>`;
+        return `
+      <article class="glass-plan ${cardCls}">
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <strong style="font-family:var(--font-display);font-size:15.5px;color:var(--ink)">${escHtml(p.name)}</strong>
-            ${p.featured ? '<span class="tag-pill tag-pill--blue">추천</span>' : ""}
+            <span class="tag-pill ${escHtml(p.badgeClass)}">${escHtml(p.badge)}</span>
           </div>
           <div class="plan-price mono">${escHtml(p.price)} <span>${escHtml(p.unit)}</span></div>
           <p style="margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.5">${escHtml(p.tagline)}</p>
@@ -648,9 +685,9 @@
             ${p.features.map((f) => `<li>${escHtml(f)}</li>`).join("")}
           </ul>
         </div>
-        <button class="pill ${p.featured ? "pill--solid" : "pill--outline"}" style="width:100%" type="button" onclick="openDownloadModal('${escHtml(p.dlTab)}')">${escHtml(p.cta)}</button>
-      </article>`
-      )
+        ${btnHtml}
+      </article>`;
+      })
       .join("");
   };
 
@@ -679,9 +716,9 @@
       copyVal: "aegis up --edition enterprise --forward-proxy --forward-proxy-port 8788",
     },
     saas: {
-      lead: "멀티테넌트 Cloud SaaS 포털을 띄우고 개발자 단말과 CI 러너를 원커맨드로 조직 정책에 합류시킵니다.",
-      cmd: "# 1) 멀티테넌트 Cloud SaaS 컨트롤 플레인 기동 (단일테넌트 자동 404 격리)\naegis up --edition saas --host 0.0.0.0 --port 8787\n\n# 2) 조직 등록 토큰으로 단말 합류\naegis join --token ag_enr_... --cloud-url https://your-seize-cloud.example",
-      note: "Docker Compose + Caddy 자동 TLS 매니페스트(docker-compose.saas.yml) 포함",
+      lead: "현재 유료 결제는 비활성화(Fail-Closed) 상태이며 Starter 무료 체험 플랜만 개방되어 있습니다. 셀프호스팅 멀티테넌트 포털로 즉시 체험할 수 있습니다.",
+      cmd: "# 1) 무료 체험 모드 Cloud SaaS 컨트롤 플레인 기동 (유료 결제 기본 잠금)\naegis up --edition saas --host 0.0.0.0 --port 8787\n\n# 2) 조직 등록 토큰으로 단말 합류\naegis join --token ag_enr_... --cloud-url https://your-seize-cloud.example",
+      note: "기본값 allow_sandbox_billing=False (결제 미연동 시 HTTP 503 차단) · 무료 체험 전용",
       copyVal: "aegis up --edition saas --host 0.0.0.0 --port 8787",
     },
   };

@@ -1200,6 +1200,7 @@ img, svg { display: block; }
 .tag-pill--ok { background: rgba(16, 185, 129, 0.13); color: #047857; }
 .tag-pill--blue { background: rgba(0, 113, 227, 0.12); color: #0058b0; }
 .tag-pill--dark { background: var(--ink); color: #ffffff; }
+.tag-pill--muted { background: rgba(11, 14, 20, 0.07); color: var(--muted); }
 
 /* ==========================================================================
    SECTION 4: APPLE PRO FULL-BLEED OBSIDIAN CHAPTER ("Aegis Active Defense")
@@ -1622,9 +1623,47 @@ img, svg { display: block; }
 }
 
 .glass-plan--featured {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   border-color: var(--ink);
   box-shadow: 0 22px 54px -18px rgba(11, 24, 52, 0.16);
+}
+
+.glass-plan--locked {
+  background: rgba(255, 255, 255, 0.36);
+  border-color: rgba(11, 14, 20, 0.13);
+}
+
+.glass-plan--locked:hover {
+  background: rgba(255, 255, 255, 0.44);
+  transform: none;
+}
+
+.glass-plan--locked .plan-price,
+.glass-plan--locked .check-list {
+  opacity: 0.68;
+}
+
+.pill--disabled,
+.pill:disabled {
+  border: 1px dashed rgba(11, 14, 20, 0.22);
+  background: rgba(11, 14, 20, 0.04);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.trial-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(11, 14, 20, 0.12);
+  font-size: 13px;
+  color: var(--ink-soft);
 }
 
 .plan-divider {
