@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261229-11" />
+  <link rel="stylesheet" href="styles.css?v=20261229-12" />
 </head>
 <body>
   <!-- ======================================================================
@@ -418,16 +418,16 @@
               </span>
               <span>Seize Vault</span>
             </span>
-            <span class="chip chip--mint">Zero-Exposure</span>
+            <span class="chip chip--neutral">Pro · 능동 격리</span>
           </div>
           <div class="tray-card">
             <div class="tray-card-top">
-              <span class="tray-cat">SECRETLESS PROXY</span>
-              <span class="mono" style="font-size:11px;color:var(--ink-muted)">TTL 15m</span>
+              <span class="tray-cat">SECRETLESS VAULT &amp; SANDBOX</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-muted)">Pro 이상</span>
             </div>
-            <h3 class="tray-item-title">원본 시크릿을 AI 컨텍스트에 넘기지 않습니다</h3>
+            <h3 class="tray-item-title">평문 키를 아예 봉인하고 프로세스를 격리</h3>
             <p class="tray-item-desc">
-              에이전트는 별칭 토큰만 참조하고 실제 키는 프록시 경계에서 주입됩니다. Gzip·SSE 응답으로 되돌아오는 시크릿 에코까지 실시간 마스킹합니다.
+              무료에서는 API 키·.env 유출 시도를 실시간 차단합니다. Pro에서는 실제 키를 OS 키링에 봉인해 에이전트에 별칭 토큰만 넘기고, AppContainer 격리·허니팟 기폭까지 자동 수행합니다.
             </p>
             <div style="background:var(--surface-sidebar);border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:7px">
               <div style="display:flex;justify-content:space-between;font-size:12px">
@@ -446,33 +446,33 @@
           </div>
         </article>
 
-        <!-- Browser Shield & MCP Tray -->
+        <!-- Browser Shield & Host EDR Tray -->
         <article class="tray">
           <div class="tray-head">
             <span class="tray-head-left">
               <span class="sq-badge sq-badge--cobalt" style="width:18px;height:18px;border-radius:5px">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/></svg>
               </span>
-              <span>Browser Shield · MCP</span>
+              <span>Browser Shield · Host EDR</span>
             </span>
-            <span class="chip chip--neutral">Pro · OS 권한</span>
+            <span class="chip chip--neutral">Pro · 상시 방어</span>
           </div>
           <div class="tray-card">
             <div class="tray-card-top">
-              <span class="tray-cat">WEB AI HTTPS &amp; OS FIREWALL</span>
+              <span class="tray-cat">WEB AI HTTPS &amp; HOST WATCHDOG</span>
               <span class="mono" style="font-size:11px;color:var(--ink-muted)">Pro 이상</span>
             </div>
-            <h3 class="tray-item-title">웹 AI HTTPS 본문 필터와 OS 핀포인트 방화벽</h3>
+            <h3 class="tray-item-title">웹 AI 본문 필터, 상시 EDR, OS 핀포인트 방화벽</h3>
             <p class="tray-item-desc">
-              OS 인증서 신뢰·관리자 권한이 필요한 로컬 CA 웹 AI 본문 필터와 악성 IP 방화벽 차단은 Pro 이상 유료 플랜에서 제공합니다. 무료 체험은 경고 없는 무권한 보호에 집중합니다.
+              로컬 CA 기반 ChatGPT·Claude·Gemini 본문 필터링, 파일 변조(FIM)·LOLBin 프로세스 자동 종료(EDR), 악성 IP OS 방화벽 차단으로 PC 전체를 고도화 방어합니다.
             </p>
             <div style="background:var(--surface-sidebar);border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:7px">
               <div style="display:flex;justify-content:space-between;font-size:12px">
-                <span style="color:var(--ink)">로컬 CA 웹 AI 본문 필터 · OS 방화벽</span>
+                <span style="color:var(--ink)">웹 AI CA 필터 · 상시 EDR · OS 방화벽</span>
                 <span class="chip chip--neutral" style="padding:1px 7px">Pro 전용</span>
               </div>
               <div style="display:flex;justify-content:space-between;font-size:12px">
-                <span style="color:var(--ink-muted)">AI 에이전트 · MCP · .env 볼트 · 경량 EDR</span>
+                <span style="color:var(--ink-muted)">AI 에이전트 · MCP · 17종 스틸러 · 스킬 스캔</span>
                 <span class="chip chip--mint" style="padding:1px 7px">무료 · 경고 0개</span>
               </div>
             </div>
@@ -583,12 +583,12 @@
             <span class="chip chip--mint">무료 체험</span>
           </div>
           <div class="tray-card">
-            <h3 class="tray-item-title">100% 로컬 무권한 데스크탑 앱</h3>
-            <p class="tray-item-desc">OS 보안 경고나 관리자 권한 없이 내 PC 안에서 AI 에이전트와 시크릿을 즉시 보호합니다.</p>
+            <h3 class="tray-item-title">무료로 바로 체험, Pro로 즉시 고도화</h3>
+            <p class="tray-item-desc">OS 경고 0개로 AI 에이전트·MCP 위험 명령과 키 유출을 즉시 차단하고, 같은 앱에서 Pro 키만으로 볼트·격리·상시 EDR까지 확장합니다.</p>
             <ul class="check-list">
-              <li>10초 요약 승인 · 17종 인포스틸러 차단</li>
-              <li>Zero-Secret .env 볼트 · 경량 호스트 EDR</li>
-              <li>무권한 AppContainer 격리 · 100% 원복</li>
+              <li>무료: 2.64ms 로컬 차단 · 10초 승인 · 17종 스틸러 · 스킬 스캔</li>
+              <li>Pro: Zero-Secret 볼트 · AppContainer 격리 · 상시 EDR</li>
+              <li>Pro: 로컬 CA 웹 AI 본문 필터 · OS 방화벽 · 100% 원복</li>
             </ul>
           </div>
           <div class="tray-foot">
@@ -769,6 +769,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261229-11"></script>
+  <script src="app.js?v=20261229-12"></script>
 </body>
 </html>
