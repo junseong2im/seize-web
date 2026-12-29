@@ -1353,6 +1353,7 @@ img, svg { display: block; }
 }
 
 .footer-col a:hover, .footer-col button:hover { color: var(--ink); }
+.footer-col button:disabled { color: var(--ink-muted); cursor: not-allowed; }
 
 .footer-bottom {
   padding-top: 20px;
@@ -1490,6 +1491,15 @@ img, svg { display: block; }
 }
 
 .dl-arch-btn--primary:hover { background: #23262d; }
+
+.dl-arch-btn:disabled {
+  background: var(--surface-sidebar);
+  color: var(--ink-muted);
+  box-shadow: none;
+  border: 1px solid var(--line);
+  cursor: not-allowed;
+  transform: none !important;
+}
 
 .dl-arch-name {
   font-size: 13px;

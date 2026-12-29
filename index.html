@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261229-9" />
+  <link rel="stylesheet" href="styles.css?v=20261229-10" />
 </head>
 <body>
   <!-- ======================================================================
@@ -46,7 +46,7 @@
       </div>
 
       <div class="nav-actions">
-        <button class="btn btn--primary btn--sm" type="button" onclick="openDownloadModal()">다운로드 ↓</button>
+        <button class="btn btn--disabled btn--sm" type="button" disabled aria-disabled="true">다운로드 준비중</button>
         <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
@@ -60,7 +60,7 @@
     <a href="#engine" onclick="closeMobileMenu()">Aegis 엔진</a>
     <a href="#profiles" onclick="closeMobileMenu()">운영 방식</a>
     <a href="#pricing" onclick="closeMobileMenu()">무료 체험</a>
-    <button class="btn btn--primary" style="margin-top:6px;width:100%" type="button" onclick="closeMobileMenu(); openDownloadModal()">seize 다운로드 ↓</button>
+    <button class="btn btn--disabled" style="margin-top:6px;width:100%" type="button" disabled aria-disabled="true">다운로드 준비중</button>
   </div>
 
   <!-- ======================================================================
@@ -71,7 +71,7 @@
       <div class="hero-head">
         <div class="hero-kicker">
           <span class="kicker-dot" aria-hidden="true"></span>
-          <span>seize v0.1.0 무료 체험 오픈</span>
+          <span>seize v0.1.0 다운로드 준비중</span>
         </div>
         <h1 class="hero-h1">AI는 자유롭게,<br />위험만 조용히 걸러냅니다.</h1>
         <p class="hero-sub">
@@ -79,16 +79,16 @@
         </p>
 
         <div class="hero-downloads">
-          <button class="btn btn--primary" type="button" onclick="handleDesktopDownload('win_x64')">
+          <button class="btn btn--disabled" type="button" disabled aria-disabled="true">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.8 4.4V11.6H3V5.5ZM11.9 4.2L21 3V11.6H11.9V4.2ZM3 12.6H10.8V19.7L3 18.6V12.6ZM11.9 12.6H21V21L11.9 19.8V12.6Z"/></svg>
-            <span>Windows 64-bit ↓</span>
+            <span>Windows 64-bit · 준비중</span>
           </button>
-          <button class="btn btn--surface" type="button" onclick="handleDesktopDownload('win_x86')">
-            <span>Windows 32-bit ↓</span>
+          <button class="btn btn--disabled" type="button" disabled aria-disabled="true">
+            <span>Windows 32-bit · 준비중</span>
           </button>
-          <button class="btn btn--surface" type="button" onclick="openDownloadModal('mac')">
+          <button class="btn btn--disabled" type="button" disabled aria-disabled="true">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.39 2.06-1.45 2.51-.37 6.23 1.04 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.44-.67 2.7-.67 1.26 0 1.62.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.16 1.12-2.29 1.14-2.35-.03-.01-2.14-.82-2.16-3.36zM14.32 6.69c.57-.7.96-1.66.85-2.63-.82.03-1.83.55-2.42 1.24-.53.61-.99 1.6-.87 2.54.92.07 1.86-.46 2.44-1.15z"/></svg>
-            <span>macOS ↓</span>
+            <span>macOS · 준비중</span>
           </button>
         </div>
       </div>
@@ -682,9 +682,9 @@
           <h2 class="h2">이제 AI에게 안심하고 일을 맡기세요.</h2>
           <p class="lead" style="margin-top:0">운영체제에 맞는 seize 데스크탑 앱을 선택해 바로 시작할 수 있습니다.</p>
           <div class="hero-downloads">
-            <button class="btn btn--primary" type="button" onclick="handleDesktopDownload('win_x64')">Windows 64-bit ↓</button>
-            <button class="btn btn--surface" type="button" onclick="handleDesktopDownload('win_x86')">Windows 32-bit ↓</button>
-            <button class="btn btn--surface" type="button" onclick="openDownloadModal('mac')">macOS (Apple Silicon · Intel) ↓</button>
+            <button class="btn btn--disabled" type="button" disabled aria-disabled="true">Windows 64-bit · 준비중</button>
+            <button class="btn btn--disabled" type="button" disabled aria-disabled="true">Windows 32-bit · 준비중</button>
+            <button class="btn btn--disabled" type="button" disabled aria-disabled="true">macOS (Apple Silicon · Intel) · 준비중</button>
           </div>
         </div>
       </div>
@@ -739,9 +739,9 @@
         <div class="footer-col">
           <h5>다운로드</h5>
           <ul>
-            <li><button type="button" onclick="handleDesktopDownload('win_x64')">Windows 64-bit</button></li>
-            <li><button type="button" onclick="handleDesktopDownload('win_x86')">Windows 32-bit</button></li>
-            <li><button type="button" onclick="openDownloadModal('mac')">macOS (Apple Silicon · Intel)</button></li>
+            <li><button type="button" disabled aria-disabled="true">Windows 64-bit (준비중)</button></li>
+            <li><button type="button" disabled aria-disabled="true">Windows 32-bit (준비중)</button></li>
+            <li><button type="button" disabled aria-disabled="true">macOS (준비중)</button></li>
             <li><a href="https://github.com/junseong2im/seize-web" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </div>
@@ -769,6 +769,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261229-9"></script>
+  <script src="app.js?v=20261229-10"></script>
 </body>
 </html>

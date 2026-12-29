@@ -456,8 +456,8 @@
       id: "free",
       group: "open",
       name: "Starter · 무료 체험",
-      badge: "무료 체험 오픈",
-      badgeCls: "chip--mint",
+      badge: "준비중",
+      badgeCls: "chip--neutral",
       price: "$0",
       unit: "/ 카드 등록 없음",
       tagline: "개인 개발자용 핵심 AI 에이전트 · 17종 인포스틸러 방어 즉시 체험",
@@ -467,8 +467,8 @@
         "17종 온디바이스 인포스틸러 전수 차단",
         "SHA-256 감사 로그 및 100% 원복",
       ],
-      cta: "무료 체험 시작하기 ↓",
-      locked: false,
+      cta: "다운로드 준비중",
+      locked: true,
     },
     {
       id: "pro",
@@ -571,32 +571,22 @@
   /* ------------------------------------------------------------------------
      5. Ultra-Minimal Desktop Download Modal (macOS + Windows 64/32-bit ONLY)
      ------------------------------------------------------------------------ */
+  const DOWNLOADS_OPEN = false;
+
   const DESKTOP_DOWNLOADS = {
-    mac_arm64: {
-      label: "macOS (Apple Silicon)",
-      filename: "Seize-0.1.0-arm64.dmg",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-arm64.dmg",
-    },
-    mac_x64: {
-      label: "macOS (Intel)",
-      filename: "Seize-0.1.0-x64.dmg",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-x64.dmg",
-    },
-    win_x64: {
-      label: "Windows 64-bit",
-      filename: "Seize-Setup-0.1.0-x64.exe",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x64.exe",
-    },
-    win_x86: {
-      label: "Windows 32-bit",
-      filename: "Seize-Setup-0.1.0-x86.exe",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x86.exe",
-    },
+    mac_arm64: { label: "macOS (Apple Silicon)", filename: "Seize-0.1.0-arm64.dmg", url: "" },
+    mac_x64: { label: "macOS (Intel)", filename: "Seize-0.1.0-x64.dmg", url: "" },
+    win_x64: { label: "Windows 64-bit", filename: "Seize-Setup-0.1.0-x64.exe", url: "" },
+    win_x86: { label: "Windows 32-bit", filename: "Seize-Setup-0.1.0-x86.exe", url: "" },
   };
 
   let highlightedOs = "";
 
   window.handleDesktopDownload = function (targetKey) {
+    if (!DOWNLOADS_OPEN) {
+      showToast("다운로드는 현재 준비중입니다.");
+      return;
+    }
     const item = DESKTOP_DOWNLOADS[targetKey];
     if (item && item.url) {
       const a = document.createElement("a");
@@ -616,6 +606,11 @@
   function renderDesktopModal() {
     const macHi = highlightedOs === "mac" ? "is-highlighted" : "";
     const winHi = highlightedOs === "win" ? "is-highlighted" : "";
+    const disAttr = DOWNLOADS_OPEN ? "" : 'disabled aria-disabled="true"';
+    const actionIcon = DOWNLOADS_OPEN
+      ? '<span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>'
+      : '<span class="chip chip--neutral">준비중</span>';
+    const winPrimaryCls = DOWNLOADS_OPEN ? "dl-arch-btn dl-arch-btn--primary" : "dl-arch-btn";
     return `
       <div class="dl-os-grid">
         <div class="dl-os-tray ${macHi}">
@@ -627,19 +622,19 @@
             <span class="mono" style="font-size:11px;color:var(--ink-muted)">macOS 13+</span>
           </div>
           <div class="dl-arch-list">
-            <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('mac_arm64')">
+            <button class="dl-arch-btn" type="button" ${disAttr} onclick="handleDesktopDownload('mac_arm64')">
               <span>
                 <span class="dl-arch-name">Apple Silicon (M1~M4)</span>
                 <span class="dl-arch-sub mono">arm64 · .dmg</span>
               </span>
-              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
+              ${actionIcon}
             </button>
-            <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('mac_x64')">
+            <button class="dl-arch-btn" type="button" ${disAttr} onclick="handleDesktopDownload('mac_x64')">
               <span>
                 <span class="dl-arch-name">Intel Mac</span>
                 <span class="dl-arch-sub mono">x64 · .dmg</span>
               </span>
-              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
+              ${actionIcon}
             </button>
           </div>
         </div>
@@ -653,19 +648,19 @@
             <span class="mono" style="font-size:11px;color:var(--ink-muted)">Win 10 / 11</span>
           </div>
           <div class="dl-arch-list">
-            <button class="dl-arch-btn dl-arch-btn--primary" type="button" onclick="handleDesktopDownload('win_x64')">
+            <button class="${winPrimaryCls}" type="button" ${disAttr} onclick="handleDesktopDownload('win_x64')">
               <span>
                 <span class="dl-arch-name">Windows 64-bit (권장)</span>
                 <span class="dl-arch-sub mono">x64 · .exe</span>
               </span>
-              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
+              ${actionIcon}
             </button>
-            <button class="dl-arch-btn" type="button" onclick="handleDesktopDownload('win_x86')">
+            <button class="dl-arch-btn" type="button" ${disAttr} onclick="handleDesktopDownload('win_x86')">
               <span>
                 <span class="dl-arch-name">Windows 32-bit</span>
                 <span class="dl-arch-sub mono">x86 · .exe</span>
               </span>
-              <span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>
+              ${actionIcon}
             </button>
           </div>
         </div>
