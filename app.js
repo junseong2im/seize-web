@@ -572,10 +572,26 @@
      5. Ultra-Minimal Desktop Download Modal (macOS + Windows 64/32-bit ONLY)
      ------------------------------------------------------------------------ */
   const DESKTOP_DOWNLOADS = {
-    mac_arm64: { label: "macOS (Apple Silicon)", filename: "Seize-0.1.0-arm64.dmg", url: "" },
-    mac_x64: { label: "macOS (Intel)", filename: "Seize-0.1.0-x64.dmg", url: "" },
-    win_x64: { label: "Windows 64-bit", filename: "Seize-Setup-0.1.0-x64.exe", url: "" },
-    win_x86: { label: "Windows 32-bit", filename: "Seize-Setup-0.1.0-x86.exe", url: "" },
+    mac_arm64: {
+      label: "macOS (Apple Silicon)",
+      filename: "Seize-0.1.0-arm64.dmg",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-arm64.dmg",
+    },
+    mac_x64: {
+      label: "macOS (Intel)",
+      filename: "Seize-0.1.0-x64.dmg",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-x64.dmg",
+    },
+    win_x64: {
+      label: "Windows 64-bit",
+      filename: "Seize-Setup-0.1.0-x64.exe",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x64.exe",
+    },
+    win_x86: {
+      label: "Windows 32-bit",
+      filename: "Seize-Setup-0.1.0-x86.exe",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x86.exe",
+    },
   };
 
   let highlightedOs = "";
