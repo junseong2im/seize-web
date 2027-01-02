@@ -30,7 +30,9 @@
 
 ## Download & Verify (`v0.1.0`)
 
-Official download portal (Google Sign-In required): **[https://seize-security.web.app](https://seize-security.web.app)**
+Official download portal (**server-enforced Google Sign-In required**): **[https://seize-security.web.app](https://seize-security.web.app)**
+
+*(Installers are served exclusively via authenticated short-lived tickets after Google email verification; GitHub Release `v0.1.0` publishes `SHA256SUMS.txt` only for independent checksum verification.)*
 
 ### SHA-256 Checksums (`v0.1.0` · Build `83fda05`)
 

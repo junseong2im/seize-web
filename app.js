@@ -574,33 +574,19 @@
   const DOWNLOADS_OPEN = true;
   const REQUIRE_GOOGLE_AUTH = true;
   const PENDING_KEY = "seize_pending_dl_v1";
+  const DOWNLOAD_API_URL = "https://seize-download-gate.junseong2im.workers.dev/api/download";
 
   const DESKTOP_DOWNLOADS = {
-    mac_arm64: {
-      label: "macOS (Apple Silicon)",
-      filename: "Seize-0.1.0-arm64.dmg",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-arm64.dmg",
-    },
-    mac_x64: {
-      label: "macOS (Intel)",
-      filename: "Seize-0.1.0-x64.dmg",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-x64.dmg",
-    },
-    win_x64: {
-      label: "Windows 64-bit",
-      filename: "Seize-Setup-0.1.0-x64.exe",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x64.exe",
-    },
-    win_x86: {
-      label: "Windows 32-bit",
-      filename: "Seize-Setup-0.1.0-x86.exe",
-      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x86.exe",
-    },
+    mac_arm64: { label: "macOS (Apple Silicon)", filename: "Seize-0.1.0-arm64.dmg" },
+    mac_x64: { label: "macOS (Intel)", filename: "Seize-0.1.0-x64.dmg" },
+    win_x64: { label: "Windows 64-bit", filename: "Seize-Setup-0.1.0-x64.exe" },
+    win_x86: { label: "Windows 32-bit", filename: "Seize-Setup-0.1.0-x86.exe" },
   };
 
   let highlightedOs = "";
   let pendingAction = null;
   let currentAuthUser = null;
+  let downloadInFlight = false;
 
   function savePendingAction(action) {
     pendingAction = action || null;
@@ -698,20 +684,66 @@
     }
   }
 
-  function triggerDirectDownload(targetKey) {
+  async function requestAuthenticatedDownloadUrl(targetKey, forceRefresh) {
+    if (!window.SeizeAuth || typeof window.SeizeAuth.getIdToken !== "function") {
+      return { status: 401, data: null };
+    }
+    const idToken = await window.SeizeAuth.getIdToken(Boolean(forceRefresh));
+    if (!idToken) return { status: 401, data: null };
+
+    const res = await fetch(DOWNLOAD_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({ target: targetKey }),
+    });
+    let data = null;
+    try {
+      data = await res.json();
+    } catch (_) {}
+    return { status: res.status, data };
+  }
+
+  async function triggerDirectDownload(targetKey) {
     const item = DESKTOP_DOWNLOADS[targetKey];
-    if (item && item.url) {
+    if (!item) return false;
+    if (downloadInFlight) {
+      showToast("다운로드 인증을 처리하는 중입니다...");
+      return true;
+    }
+    downloadInFlight = true;
+    showToast(`${item.label} 인증 확인 중...`);
+    try {
+      let resp = await requestAuthenticatedDownloadUrl(targetKey, false);
+      if (resp.status === 401) {
+        resp = await requestAuthenticatedDownloadUrl(targetKey, true);
+      }
+      if (resp.status === 401) {
+        openAuthModal({ type: "download", target: targetKey });
+        showAuthError("Google 로그인 세션이 만료되었습니다. 다시 로그인해 주세요.");
+        return true;
+      }
+      if (resp.status !== 200 || !resp.data || !resp.data.ok || !resp.data.url) {
+        showToast("다운로드 링크 발급에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+        return true;
+      }
       const a = document.createElement("a");
-      a.href = item.url;
-      a.download = item.filename || "";
+      a.href = resp.data.url;
+      a.download = resp.data.filename || item.filename || "";
       a.rel = "noopener noreferrer";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast(`${item.label} 다운로드를 시작합니다.`);
+      showToast(`${item.label} 인증 완료 · 다운로드를 시작합니다.`);
       return true;
+    } catch (_) {
+      showToast("네트워크 오류로 다운로드를 시작할 수 없습니다. 다시 시도해 주세요.");
+      return true;
+    } finally {
+      downloadInFlight = false;
     }
-    return false;
   }
 
   function resumePendingAction(user) {
@@ -722,7 +754,9 @@
       return;
     }
     if (act.type === "download" && act.target) {
-      if (!triggerDirectDownload(act.target)) {
+      if (DESKTOP_DOWNLOADS[act.target]) {
+        void triggerDirectDownload(act.target);
+      } else {
         openDownloadModal(act.target.startsWith("mac") ? "mac" : "win");
       }
       return;
@@ -841,7 +875,8 @@
       openAuthModal({ type: "download", target: targetKey });
       return;
     }
-    if (triggerDirectDownload(targetKey)) {
+    if (DESKTOP_DOWNLOADS[targetKey]) {
+      void triggerDirectDownload(targetKey);
       return;
     }
     const osGroup = targetKey && targetKey.startsWith("mac") ? "mac" : "win";

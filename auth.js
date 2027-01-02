@@ -100,6 +100,12 @@ async function signInWithGoogle() {
   }
 }
 
+async function getIdToken(forceRefresh = false) {
+  const u = auth.currentUser;
+  if (!u) return null;
+  return u.getIdToken(Boolean(forceRefresh));
+}
+
 async function signOutUser() {
   await signOut(auth);
   currentUser = null;
@@ -110,6 +116,7 @@ window.SeizeAuth = {
   isReady: () => authReady,
   isSignedIn: () => Boolean(currentUser && currentUser.email),
   getUser: () => (currentUser ? { ...currentUser } : null),
+  getIdToken,
   subscribe: (fn) => {
     if (typeof fn !== "function") return () => {};
     listeners.add(fn);
