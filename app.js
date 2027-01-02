@@ -999,4 +999,22 @@
       closeMobileMenu();
     }
   });
+
+  /* Privacy-first cookie-free visitor beacon (1x per browser tab session) */
+  (function sendVisitBeacon() {
+    try {
+      const VISIT_FLAG = "seize_visit_logged_v1";
+      if (sessionStorage.getItem(VISIT_FLAG)) return;
+      sessionStorage.setItem(VISIT_FLAG, "1");
+      fetch("https://seize-download-gate.junseong2im.workers.dev/api/visit", {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          path: window.location.pathname || "/",
+          ref: document.referrer || "",
+        }),
+      }).catch(() => {});
+    } catch (_) {}
+  })();
 })();
