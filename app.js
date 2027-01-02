@@ -569,9 +569,11 @@
   setPlanFilter("all");
 
   /* ------------------------------------------------------------------------
-     5. Ultra-Minimal Desktop Download Modal (macOS + Windows 64/32-bit ONLY)
+     5. Google Email Auth Gate & Minimal Desktop Download Modal
      ------------------------------------------------------------------------ */
   const DOWNLOADS_OPEN = true;
+  const REQUIRE_GOOGLE_AUTH = true;
+  const PENDING_KEY = "seize_pending_dl_v1";
 
   const DESKTOP_DOWNLOADS = {
     mac_arm64: {
@@ -597,12 +599,106 @@
   };
 
   let highlightedOs = "";
+  let pendingAction = null;
+  let currentAuthUser = null;
 
-  window.handleDesktopDownload = function (targetKey) {
-    if (!DOWNLOADS_OPEN) {
-      showToast("다운로드는 현재 준비중입니다.");
-      return;
+  function savePendingAction(action) {
+    pendingAction = action || null;
+    try {
+      if (action) sessionStorage.setItem(PENDING_KEY, JSON.stringify(action));
+      else sessionStorage.removeItem(PENDING_KEY);
+    } catch (_) {}
+  }
+
+  function loadPendingAction() {
+    if (pendingAction) return pendingAction;
+    try {
+      const raw = sessionStorage.getItem(PENDING_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+
+  function isSignedIn() {
+    if (!REQUIRE_GOOGLE_AUTH) return true;
+    if (window.SeizeAuth && typeof window.SeizeAuth.isSignedIn === "function") {
+      return Boolean(window.SeizeAuth.isSignedIn());
     }
+    return Boolean(currentAuthUser && currentAuthUser.email);
+  }
+
+  function getSignedInUser() {
+    if (window.SeizeAuth && typeof window.SeizeAuth.getUser === "function") {
+      return window.SeizeAuth.getUser();
+    }
+    return currentAuthUser;
+  }
+
+  function clearAuthError() {
+    const el = document.getElementById("authGateError");
+    if (!el) return;
+    el.classList.remove("show");
+    el.innerHTML = "";
+  }
+
+  function showAuthError(message, showFirebaseHostLink) {
+    const el = document.getElementById("authGateError");
+    if (!el) return;
+    let html = escHtml(message);
+    if (showFirebaseHostLink) {
+      html += `<div style="margin-top:8px"><a class="btn btn--primary btn--sm" href="https://seize-security.web.app" style="width:100%">seize-security.web.app에서 Google 로그인 →</a></div>`;
+    }
+    el.innerHTML = html;
+    el.classList.add("show");
+  }
+
+  function renderAuthSlots(user) {
+    currentAuthUser = user || null;
+    const navSlot = document.getElementById("navAuthSlot");
+    const mobileSlot = document.getElementById("mobileAuthSlot");
+
+    if (user && user.email) {
+      const initial = escHtml((user.email[0] || "G").toUpperCase());
+      const emailEsc = escHtml(user.email);
+      if (navSlot) {
+        navSlot.innerHTML = `
+          <span class="auth-user-pill" title="${emailEsc}">
+            <span class="auth-avatar" aria-hidden="true">${initial}</span>
+            <span class="auth-email-text">${emailEsc}</span>
+            <button class="auth-logout-btn" type="button" onclick="handleGoogleLogout()">로그아웃</button>
+          </span>`;
+      }
+      if (mobileSlot) {
+        mobileSlot.innerHTML = `
+          <div class="dl-account-bar" style="margin-bottom:0">
+            <span class="dl-account-left">
+              <span class="dl-account-dot" aria-hidden="true"></span>
+              <span class="auth-email-text" style="max-width:210px">${emailEsc}</span>
+            </span>
+            <button class="auth-logout-btn" type="button" onclick="closeMobileMenu(); handleGoogleLogout()">로그아웃</button>
+          </div>`;
+      }
+    } else {
+      if (navSlot) {
+        navSlot.innerHTML = `<button class="btn btn--surface btn--sm" type="button" onclick="openAuthModal()">Google 로그인</button>`;
+      }
+      if (mobileSlot) {
+        mobileSlot.innerHTML = `<button class="btn btn--surface" style="width:100%" type="button" onclick="closeMobileMenu(); openAuthModal()">Google 로그인</button>`;
+      }
+    }
+
+    const dlModal = document.getElementById("downloadModal");
+    if (dlModal && dlModal.classList.contains("open")) {
+      if (REQUIRE_GOOGLE_AUTH && !user) {
+        dlModal.classList.remove("open");
+      } else {
+        const body = document.getElementById("downloadModalBody");
+        if (body) body.innerHTML = renderDesktopModal();
+      }
+    }
+  }
+
+  function triggerDirectDownload(targetKey) {
     const item = DESKTOP_DOWNLOADS[targetKey];
     if (item && item.url) {
       const a = document.createElement("a");
@@ -613,6 +709,139 @@
       a.click();
       document.body.removeChild(a);
       showToast(`${item.label} 다운로드를 시작합니다.`);
+      return true;
+    }
+    return false;
+  }
+
+  function resumePendingAction(user) {
+    const act = loadPendingAction();
+    savePendingAction(null);
+    if (!act) {
+      if (user && user.email) showToast(`${user.email} 로그인 완료`);
+      return;
+    }
+    if (act.type === "download" && act.target) {
+      if (!triggerDirectDownload(act.target)) {
+        openDownloadModal(act.target.startsWith("mac") ? "mac" : "win");
+      }
+      return;
+    }
+    if (act.type === "modal") {
+      openDownloadModal(act.os || "");
+      if (user && user.email) showToast(`${user.email} 로그인 완료`);
+    }
+  }
+
+  window.openAuthModal = function (action) {
+    savePendingAction(action || null);
+    clearAuthError();
+    const targetEl = document.getElementById("authPendingTarget");
+    if (targetEl) {
+      let label = "";
+      if (action && action.type === "download" && DESKTOP_DOWNLOADS[action.target]) {
+        const item = DESKTOP_DOWNLOADS[action.target];
+        label = `${item.label} (${item.filename})`;
+      } else if (action && action.type === "modal" && action.os === "mac") {
+        label = "macOS (Apple Silicon · Intel)";
+      }
+      if (label) {
+        targetEl.innerHTML = `<div class="auth-target-chip"><span class="dl-account-dot" aria-hidden="true"></span><span>선택한 버전: <strong>${escHtml(label)}</strong></span></div>`;
+        targetEl.style.display = "block";
+      } else {
+        targetEl.innerHTML = "";
+        targetEl.style.display = "none";
+      }
+    }
+    document.getElementById("authModal")?.classList.add("open");
+  };
+
+  window.startGoogleLogin = async function () {
+    clearAuthError();
+    if (!window.SeizeAuth || typeof window.SeizeAuth.signInWithGoogle !== "function") {
+      showAuthError("Google 인증 모듈을 불러오는 중입니다. 잠시 후 다시 눌러 주세요.");
+      return;
+    }
+    const btn = document.getElementById("googleSignInBtn");
+    const lbl = document.getElementById("googleSignInBtnLabel");
+    if (btn) btn.disabled = true;
+    if (lbl) lbl.textContent = "Google 인증 진행 중...";
+
+    try {
+      const user = await window.SeizeAuth.signInWithGoogle();
+      if (user && user.email) {
+        closeModal("authModal");
+        renderAuthSlots(user);
+        resumePendingAction(user);
+      }
+    } catch (err) {
+      const code = err && err.code ? String(err.code) : "";
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+        showAuthError("Google 로그인이 취소되었습니다. 계속하려면 다시 로그인해 주세요.");
+      } else if (code === "auth/unauthorized-domain") {
+        showAuthError(
+          "현재 도메인에서는 Google 로그인이 아직 허용되지 않았습니다. 공식 Google Cloud 호스팅 주소에서 바로 로그인하실 수 있습니다.",
+          true
+        );
+      } else if (code === "auth/network-request-failed") {
+        showAuthError("네트워크 연결을 확인한 뒤 다시 시도해 주세요.");
+      } else {
+        showAuthError(`Google 로그인에 실패했습니다. (${code || "unknown_error"})`);
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+      if (lbl) lbl.textContent = "Google 이메일로 계속하기";
+    }
+  };
+
+  window.handleGoogleLogout = async function () {
+    savePendingAction(null);
+    if (window.SeizeAuth && typeof window.SeizeAuth.signOut === "function") {
+      try {
+        await window.SeizeAuth.signOut();
+      } catch (_) {}
+    }
+    renderAuthSlots(null);
+    closeModal("downloadModal");
+    showToast("로그아웃되었습니다.");
+  };
+
+  window.__seizeOnGoogleAuthSuccess = function (user) {
+    closeModal("authModal");
+    renderAuthSlots(user);
+    resumePendingAction(user);
+  };
+
+  window.__seizeOnGoogleAuthError = function (err) {
+    const code = err && err.code ? String(err.code) : "";
+    if (!code) return;
+    openAuthModal(loadPendingAction());
+    if (code === "auth/unauthorized-domain") {
+      showAuthError("공식 Google Cloud 주소에서 Google 로그인을 진행해 주세요.", true);
+    } else {
+      showAuthError(`Google 로그인 중 오류가 발생했습니다. (${code})`);
+    }
+  };
+
+  function bindAuthModule() {
+    if (!window.SeizeAuth || typeof window.SeizeAuth.subscribe !== "function") return;
+    window.SeizeAuth.subscribe((user) => {
+      renderAuthSlots(user);
+    });
+  }
+  bindAuthModule();
+  window.addEventListener("seize-auth-loaded", bindAuthModule);
+
+  window.handleDesktopDownload = function (targetKey) {
+    if (!DOWNLOADS_OPEN) {
+      showToast("다운로드는 현재 준비중입니다.");
+      return;
+    }
+    if (REQUIRE_GOOGLE_AUTH && !isSignedIn()) {
+      openAuthModal({ type: "download", target: targetKey });
+      return;
+    }
+    if (triggerDirectDownload(targetKey)) {
       return;
     }
     const osGroup = targetKey && targetKey.startsWith("mac") ? "mac" : "win";
@@ -627,7 +856,19 @@
       ? '<span aria-hidden="true" style="font-size:15px;font-weight:600">↓</span>'
       : '<span class="chip chip--neutral">준비중</span>';
     const winPrimaryCls = DOWNLOADS_OPEN ? "dl-arch-btn dl-arch-btn--primary" : "dl-arch-btn";
+    const user = getSignedInUser();
+    const accountBar =
+      user && user.email
+        ? `<div class="dl-account-bar">
+             <span class="dl-account-left">
+               <span class="dl-account-dot" aria-hidden="true"></span>
+               <span class="auth-email-text" style="max-width:300px">${escHtml(user.email)}</span>
+             </span>
+             <button class="auth-logout-btn" type="button" onclick="handleGoogleLogout()">로그아웃</button>
+           </div>`
+        : "";
     return `
+      ${accountBar}
       <div class="dl-os-grid">
         <div class="dl-os-tray ${macHi}">
           <div class="dl-os-head">
@@ -685,6 +926,14 @@
   }
 
   window.openDownloadModal = function (focusOs) {
+    if (!DOWNLOADS_OPEN) {
+      showToast("다운로드는 현재 준비중입니다.");
+      return;
+    }
+    if (REQUIRE_GOOGLE_AUTH && !isSignedIn()) {
+      openAuthModal({ type: "modal", os: focusOs || "" });
+      return;
+    }
     highlightedOs = focusOs || "";
     const body = document.getElementById("downloadModalBody");
     if (body) body.innerHTML = renderDesktopModal();
