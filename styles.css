@@ -1751,3 +1751,16 @@ img, svg { display: block; }
   gap: 5px;
   line-height: 1.55;
 }
+
+.beta-sign-note {
+  max-width: 660px;
+  margin: 12px auto 0;
+  font-size: 12px;
+  line-height: 1.58;
+  color: var(--ink-muted);
+}
+
+.beta-sign-note strong {
+  color: var(--ink-secondary);
+  font-weight: 560;
+}

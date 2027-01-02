@@ -17,7 +17,7 @@
 
 ## Starter · Free Personal Edition (`$0`, No Credit Card)
 
-- **Zero OS Warnings / Zero Admin Required**: Runs entirely in user space on Free tier (no root CA prompts, no UAC popups, no silent startup registry edits).
+- **Zero Admin / Zero Root CA Prompts**: Runs entirely in user space on Free tier (no root CA prompts, no UAC popups, no silent startup registry edits; only the standard 1-time unsigned beta SmartScreen/Gatekeeper notice may appear on first launch).
 - **2.64ms Local Pre-Execution Guard**: Real-time hooks for **Claude Code**, **Cursor** (`beforeShellExecution` / `beforeMCPExecution`), and **Google Antigravity** (`PreToolUse`), plus MCP Commander integration.
 - **10-Second Summary Approval (Fail-Closed)**: Suspicious commands pause for 10s with a 3-line summary (`Enter` allow once / `Esc` block / auto-block on timeout).
 - **17 Infostealer & Secret Leak Defenses**: Blocks `.env` exfiltration, API key leaks, browser credential/cookie dumps, Wi-Fi `key=clear`, and CLI token theft.

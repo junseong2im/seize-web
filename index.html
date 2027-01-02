@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=20270102-5" />
+  <link rel="stylesheet" href="styles.css?v=20270102-6" />
 </head>
 <body>
   <!-- ======================================================================
@@ -98,6 +98,9 @@
             <span>macOS ↓</span>
           </button>
         </div>
+        <p class="beta-sign-note">
+          초기 개발 단계(코드 서명 인증서 적용 전)라 최초 1회 Windows <strong>「Windows의 PC 보호」</strong>(추가 정보 → 실행) 또는 macOS <strong>「확인되지 않은 개발자」</strong>(우클릭 → 열기) 안내가 뜰 수 있습니다.
+        </p>
       </div>
 
       <!-- Matte Neutral Presentation Frame + Tactile Unsloppified Seize App -->
@@ -480,7 +483,7 @@
               </div>
               <div style="display:flex;justify-content:space-between;font-size:12px">
                 <span style="color:var(--ink-muted)">AI 에이전트 · MCP · 17종 스틸러 · 스킬 스캔</span>
-                <span class="chip chip--mint" style="padding:1px 7px">무료 · 경고 0개</span>
+                <span class="chip chip--mint" style="padding:1px 7px">무료 · 관리자 권한 불필요</span>
               </div>
             </div>
           </div>
@@ -591,7 +594,7 @@
           </div>
           <div class="tray-card">
             <h3 class="tray-item-title">무료로 바로 체험, Pro로 즉시 고도화</h3>
-            <p class="tray-item-desc">OS 경고 0개로 AI 에이전트·MCP 위험 명령과 키 유출을 즉시 차단하고, 같은 앱에서 Pro 키만으로 볼트·격리·상시 EDR까지 확장합니다.</p>
+            <p class="tray-item-desc">관리자 권한·루트 인증서 설치 없이 AI 에이전트·MCP 위험 명령과 키 유출을 즉시 차단하고, 같은 앱에서 Pro 키만으로 볼트·격리·상시 EDR까지 확장합니다. (초기 베타 미서명으로 최초 실행 시 OS 안내 창이 1회 뜰 수 있습니다.)</p>
             <ul class="check-list">
               <li>무료: 2.64ms 로컬 차단 · 10초 승인 · 17종 스틸러 · 스킬 스캔</li>
               <li>Pro: Zero-Secret 볼트 · AppContainer 격리 · 상시 EDR</li>
@@ -805,7 +808,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="auth.js?v=20270102-5"></script>
-  <script src="app.js?v=20270102-5"></script>
+  <script type="module" src="auth.js?v=20270102-6"></script>
+  <script src="app.js?v=20270102-6"></script>
 </body>
 </html>

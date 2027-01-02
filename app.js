@@ -460,9 +460,9 @@
       badgeCls: "chip--mint",
       price: "$0",
       unit: "/ 카드 등록 없음",
-      tagline: "무료 보안이 이 수준 · OS 경고 0개로 AI 위험 명령·키 유출 즉시 차단",
+      tagline: "무료 보안이 이 수준 · 관리자 권한·루트 인증서 없이 AI 위험 명령·키 유출 즉시 차단",
       features: [
-        "AI 에이전트·MCP 2.64ms 로컬 방어 (경고·관리자 권한 0개)",
+        "AI 에이전트·MCP 2.64ms 로컬 방어 (관리자 권한 불필요 · 초기 베타 첫 실행 시 OS 안내 1회 가능)",
         "10초 요약 승인 · 스킬·MCP 정적 공급망 스캔",
         "17종 인포스틸러 & .env·API 키 유출 실시간 차단",
         "1기기 · SHA-256 변조 방지 감사 로그 (7일) · 100% 원복",
@@ -957,11 +957,12 @@
           </div>
         </div>
       </div>
-      <details class="dl-help-details">
-        <summary>최초 실행 시 OS 보안 안내 창이 뜨는 경우 (베타 미서명)</summary>
+      <details class="dl-help-details" open>
+        <summary>초기 베타 안내 · 최초 실행 시 OS 보안 창이 뜰 수 있습니다</summary>
         <div class="dl-help-body">
-          <div><strong>Windows</strong>: SmartScreen 창에서 <code>추가 정보</code> → <code>실행</code>을 클릭하세요.</div>
-          <div><strong>macOS</strong>: <code>Seize.app</code>을 응용 프로그램 폴더로 옮긴 뒤 <strong>우클릭 → 열기</strong>를 누르세요.</div>
+          <div>초기 개발 단계(유료 코드 서명 인증서 적용 전)라 최초 1회 OS 보안 안내 창이 뜰 수 있습니다. 실행 이후에는 관리자 권한·루트 인증서 경고 없이 동작합니다.</div>
+          <div><strong>Windows (SmartScreen 「Windows의 PC 보호」)</strong>: <code>추가 정보</code> → <code>실행</code>을 클릭하세요.</div>
+          <div><strong>macOS (「확인되지 않은 개발자」)</strong>: <code>Seize.app</code>을 응용 프로그램 폴더로 옮긴 뒤 <strong>우클릭 → 열기</strong> (또는 시스템 설정 → 개인정보 보호 및 보안 → 확인 없이 열기)를 누르세요.</div>
         </div>
       </details>
     `;
