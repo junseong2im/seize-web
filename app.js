@@ -456,8 +456,8 @@
       id: "free",
       group: "open",
       name: "Starter · 무료 체험",
-      badge: "준비중",
-      badgeCls: "chip--neutral",
+      badge: "무료 체험 오픈",
+      badgeCls: "chip--mint",
       price: "$0",
       unit: "/ 카드 등록 없음",
       tagline: "무료 보안이 이 수준 · OS 경고 0개로 AI 위험 명령·키 유출 즉시 차단",
@@ -467,8 +467,8 @@
         "17종 인포스틸러 & .env·API 키 유출 실시간 차단",
         "1기기 · SHA-256 변조 방지 감사 로그 (7일) · 100% 원복",
       ],
-      cta: "다운로드 준비중",
-      locked: true,
+      cta: "무료 체험 시작하기 ↓",
+      locked: false,
     },
     {
       id: "pro",
@@ -571,13 +571,29 @@
   /* ------------------------------------------------------------------------
      5. Ultra-Minimal Desktop Download Modal (macOS + Windows 64/32-bit ONLY)
      ------------------------------------------------------------------------ */
-  const DOWNLOADS_OPEN = false;
+  const DOWNLOADS_OPEN = true;
 
   const DESKTOP_DOWNLOADS = {
-    mac_arm64: { label: "macOS (Apple Silicon)", filename: "Seize-0.1.0-arm64.dmg", url: "" },
-    mac_x64: { label: "macOS (Intel)", filename: "Seize-0.1.0-x64.dmg", url: "" },
-    win_x64: { label: "Windows 64-bit", filename: "Seize-Setup-0.1.0-x64.exe", url: "" },
-    win_x86: { label: "Windows 32-bit", filename: "Seize-Setup-0.1.0-x86.exe", url: "" },
+    mac_arm64: {
+      label: "macOS (Apple Silicon)",
+      filename: "Seize-0.1.0-arm64.dmg",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-arm64.dmg",
+    },
+    mac_x64: {
+      label: "macOS (Intel)",
+      filename: "Seize-0.1.0-x64.dmg",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-0.1.0-x64.dmg",
+    },
+    win_x64: {
+      label: "Windows 64-bit",
+      filename: "Seize-Setup-0.1.0-x64.exe",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x64.exe",
+    },
+    win_x86: {
+      label: "Windows 32-bit",
+      filename: "Seize-Setup-0.1.0-x86.exe",
+      url: "https://github.com/junseong2im/seize-web/releases/download/v0.1.0/Seize-Setup-0.1.0-x86.exe",
+    },
   };
 
   let highlightedOs = "";
