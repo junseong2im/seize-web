@@ -1710,3 +1710,43 @@ img, svg { display: block; }
   background: var(--mint-ink);
   flex-shrink: 0;
 }
+
+.dl-help-details {
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-sidebar);
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.dl-help-details summary {
+  cursor: pointer;
+  font-weight: 560;
+  color: var(--ink-muted);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dl-help-details summary::-webkit-details-marker { display: none; }
+
+.dl-help-details summary::after {
+  content: "+";
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.dl-help-details[open] summary::after { content: "−"; }
+
+.dl-help-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.55;
+}

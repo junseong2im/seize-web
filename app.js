@@ -922,6 +922,13 @@
           </div>
         </div>
       </div>
+      <details class="dl-help-details">
+        <summary>최초 실행 시 OS 보안 안내 창이 뜨는 경우 (베타 미서명)</summary>
+        <div class="dl-help-body">
+          <div><strong>Windows</strong>: SmartScreen 창에서 <code>추가 정보</code> → <code>실행</code>을 클릭하세요.</div>
+          <div><strong>macOS</strong>: <code>Seize.app</code>을 응용 프로그램 폴더로 옮긴 뒤 <strong>우클릭 → 열기</strong>를 누르세요.</div>
+        </div>
+      </details>
     `;
   }
 
